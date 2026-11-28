@@ -202,6 +202,98 @@ Pooled over the six runs (hierarchical bootstrap; t interval over seeds in brack
    (63.6% and 63.9% vs. 65.9%). KL keeps the replies long but, as the audit predicts (finding 5), the game reward still
    does not pay for reasoning.
 
+### Full math suite, 1.7B (H100)
+
+All six benchmarks (1,547 problems, greedy decoding), base 35.6% pooled. Source: `results/seed_stats_suite.json`.
+
+| Arm | Seeds | Per-seed change (pooled suite) | Mean change (95% CI) |
+|---|---|---|---|
+| Self-play, RAE | 1, 2 | +2.9, −3.2 ⚠ | −0.2 (−4.5, +4.3) |
+| Self-play, shared | 0, 1, 2 | +1.6, −30.0 ⚠, −3.0 ⚠ | −10.5 (−29.5, +1.6) |
+| Pilot, RAE | 1, 2 | −5.3, −1.8 | **−3.6 (−6.8, −0.4)** |
+| Pilot, shared | 1, 2 | 0.0, −5.7 ⚠ | −2.8 (−7.0, +1.4) |
+
+The suite agrees with MATH-500: no arm improves, and the scripted-opponent pilot with RAE is slightly but
+significantly worse. Sampling the base model at temperature 0.6 (two answers per problem,
+`results/eval-base-qwen3-1.7b-hpc-suite-t0.6x2.json`) lowers it to 31.8% pooled (54.2% on MATH-500). Greedy decoding,
+which all comparisons use, is the stronger setting for the base model.
+
+### Positive control: Qwen3-4B, and SPIRAL's released checkpoint (H100)
+
+The same pipeline, unchanged except for the model and a mini-batch of 1 to fit memory (`configs/selfplay_4b.json`
+and the 4B runs in `configs/pilot.json`): self-play RAE and shared × seeds 0–2, and pilot RAE × seeds 0–2, 30 steps each, evaluated on the
+full suite. We also evaluated SPIRAL's released checkpoint (`Spiral-RL/Spiral-Qwen3-4B`) with our evaluation code.
+Sources: `results/eval-*qwen3-4b*-suite.json`, `results/eval-spiral-qwen3-4b-hpc-suite.json`,
+`results/seed_stats_4b_suite.json`.
+
+| Model | Pooled suite | Change vs. 4B base (95% CI) | MATH-500 | No answer (pooled) | Accuracy on answered |
+|---|---|---|---|---|---|
+| Qwen3-4B-Base | 45.3% | — | 71.0% | 10.1% | 50.4% |
+| SPIRAL checkpoint | 51.7% | **+6.4 (+4.3, +8.5)** | 78.2% | 1.7% | 52.6% |
+| Self-play, RAE s0 / s1 / s2 | 49.9 / 50.5 / 51.0% | **+4.6 / +5.2 / +5.7** | 74.4 / 77.8 / 77.0% | 1.4–4.1% | 51.2–53.2% |
+| Self-play, shared s0 | 0.1% | −45.2 | 0.0% | 99.9% | — (diverged) |
+| Self-play, shared s1 / s2 | 52.1 / 51.5% | **+6.8 / +6.1** | 77.2 / 77.2% | 2.5–4.2% | 53.4–53.7% |
+| Pilot, RAE s0 / s1 / s2 | 51.9 / 52.2 / 51.8% | **+6.6 / +6.9 / +6.5** | 77.6 / 76.2 / 78.8% | 3.4–3.9% | 53.7–54.1% |
+
+Every per-run change in bold has p < 10⁻⁵ (exact McNemar). Pooled over seeds (hierarchical bootstrap): self-play RAE
++5.2 (+3.3, +7.0), pilot RAE +6.7 (+4.8, +8.6), self-play shared +6.5 (+4.5, +8.4) without the diverged run.
+
+10. **The positive control works: at 4B our pipeline reproduces SPIRAL's transfer.** Eight of nine runs gain
+    4.6–6.9 points on the suite, matching SPIRAL's own checkpoint (+6.4; our eight runs average 51.4% against its
+    51.7%). The seeds agree to within about one point, against 5–11 points at 1.7B. This rules out a broken pipeline
+    as the reason for the null result at 1.7B.
+11. **At 4B the gain is partly real reasoning; at 1.7B it is not.** At 4B, the no-answer rate falls from 10.1% to
+    1.4–4.2% *and* accuracy on answered problems rises (50.4% → 51.2–54.1%; SPIRAL 52.6%). At 1.7B, accuracy on
+    answered problems falls in every run (41.6% → 33.5–40.2% on the suite). The same training teaches the 4B model
+    something about math and only teaches the 1.7B model to finish with a boxed answer.
+12. **Self-play is not better than the scripted opponent at 4B either.** Pilot RAE (+6.7) and self-play
+    (+5.2 RAE, +6.5 shared) overlap; without the diverged run, self-play minus pilot is −1.0 (−2.4, +0.5). Under
+    SPIRAL's Kuhn rules, any training that makes the model play legal moves seems to give the transfer (finding 5).
+13. **A new failure mode: divergence.** Self-play shared s0 at 4B was healthy at step 20 (28% eval wins, about
+    325 tokens per move). Then its gradient norm grew from about 0.06 (steps 13–21) to 8.7 at step 28, and from step 26
+    every game reply ran to the 512-token cap. On the suite it never stops (99.9% of answers truncated at 4,096 tokens).
+    `explore/results_index.py` now flags such runs (final truncation ≥ 90%) and the sensitivity analysis excludes
+    them together with the length-collapsed runs.
+
+### Learning curves and game strength
+
+**MATH-500 at steps 10, 20 and 30 (1.7B, H100; base 58.8%).** Source: `results/eval-*-step10.json`, `*-step20.json`.
+
+| Run | Step 10 | Step 20 | Step 30 |
+|---|---|---|---|
+| Self-play, RAE s1 | 63.6 | 63.4 | 64.0 |
+| Self-play, RAE s2 | 58.2 | 37.8 | 55.8 |
+| Self-play, shared s0 | 54.4 | 60.4 | 62.4 |
+| Self-play, shared s1 | 38.6 | 26.4 | 11.0 |
+| Self-play, shared s2 | 59.6 | 56.2 | 55.2 |
+| Pilot, RAE s1 | 56.0 | 59.6 | 52.8 |
+| Pilot, RAE s2 | 50.4 | 57.8 | 57.4 |
+| Pilot, shared s1 | 22.2 | 50.0 | 61.2 |
+| Pilot, shared s2 | 42.0 | 50.0 | 50.6 |
+
+14. **No run improves steadily.** Only self-play RAE s1 is above the base at every checkpoint. Several runs dip
+    sharply and recover (pilot shared s1 at step 10: 22.2%, with 47% of problems unanswered), so a single
+    checkpoint can be misleading in either direction.
+
+**Elo against the scripted policies.** Each model played 100 matches against each of never_fold, equilibrium,
+calling_station and random (temperature 0.6, 512 tokens), rated with Bradley–Terry on the Elo scale, equilibrium fixed
+at 1000 (`explore/elo.py`, `results/elo.json`). Never_fold rates 1098, the highest of any player.
+
+| Player | Elo (95% CI) |
+|---|---|
+| SPIRAL checkpoint | 1068 (1032, 1101) |
+| Best 4B run (self-play shared s2) | 1072 (1038, 1107) |
+| 4B runs, other seven non-diverged | 985–1058 |
+| 1.7B runs without KL, step 30 | 884–1063 |
+| 1.7B KL runs, step 60 | 537–1026 |
+| Qwen3-4B-Base | 715 (673, 753) |
+| Qwen3-1.7B-Base | 484 (394, 555) |
+
+15. **Game strength does not predict math transfer.** Training lifts both base models from far below the scripted
+    policies (they lose every match against never_fold to invalid moves) to about their level, and no model beats never_fold.
+    But the 1.7B self-play shared s1 run, whose math collapsed to 11%, rates 1051, higher than most 4B runs.
+    Its policy is close to never_fold, which is the strongest policy under these rules (finding 5).
+
 ## Next steps
 
 1. ~~Self-play shared baseline, seed 0~~ — done (H100, 62.4%).
@@ -212,8 +304,10 @@ Pooled over the six runs (hierarchical bootstrap; t interval over seeds in brack
    transfer needs a game where the decisions matter: for example Kuhn Poker with standard stakes (a called bet
    doubles the pot, and the match goes to the chip leader), the variant profiled in Check-in 1
    (`results/kuhn_textarena_fixed.json`).
-5. **Full math suite** (six benchmarks) on the base model and the nine H100 checkpoints: queued
-   (`*-suite` results).
+5. ~~Full math suite~~ — done for the 1.7B base and nine H100 runs, and for the 4B positive control.
+7. ~~4B positive control, SPIRAL checkpoint, learning curves, Elo~~ — done (findings 10–15).
+8. **Remaining:** the three 5080 seed-0 runs (to be added with a `-rtx5080` suffix). Possible improvement beyond the
+   proposal: the standard-stakes Kuhn variant (item 4), where reasoning about the card would pay off.
 6. ~~Move results into `results/`~~ — H100 results are in `results/` and labelled (`results/INDEX.md`); pooled
    statistics in `results/seed_stats.json`, figures in `figures/fig6_seed_effects.png` and
    `figures/fig7_reply_length.png`.
