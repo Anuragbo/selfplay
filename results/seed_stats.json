@@ -1,4 +1,5 @@
 {
+  "model": "Qwen/Qwen3-1.7B-Base",
   "gpu": "NVIDIA H100 PCIe",
   "benchmark": "MATH-500",
   "suffix": "",
@@ -447,5 +448,6 @@
       "seeds_positive": 3
     }
   },
-  "collapse_threshold_tokens_per_turn": 50
+  "collapse_threshold_tokens_per_turn": 50,
+  "diverged_threshold_truncated_rate": 0.9
 }

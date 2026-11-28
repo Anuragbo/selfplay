@@ -1,0 +1,995 @@
+{
+  "anchor": {
+    "equilibrium": 1000.0
+  },
+  "prior_games_vs_anchor": 1,
+  "scripted": {
+    "calling_station": {
+      "rating": 999.7749325330243,
+      "ci": [
+        993.5968010287221,
+        1006.1367200991231
+      ]
+    },
+    "equilibrium": {
+      "rating": 1000.0,
+      "ci": [
+        1000.0,
+        1000.0
+      ]
+    },
+    "never_fold": {
+      "rating": 1098.4861236043055,
+      "ci": [
+        1093.2340950044493,
+        1103.993654047721
+      ]
+    },
+    "random": {
+      "rating": 985.6034429801999,
+      "ci": [
+        980.3637107271167,
+        991.1802789531267
+      ]
+    }
+  },
+  "models": [
+    {
+      "player": "base-qwen3-1.7b",
+      "run_id": "base-qwen3-1.7b",
+      "step": 0,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 484.35331826470474,
+      "ci": [
+        393.5877269804038,
+        554.6079132463723
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 7,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 7,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 0,
+          "games": 100
+        },
+        "random": {
+          "wins": 3,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "base-qwen3-4b",
+      "run_id": "base-qwen3-4b",
+      "step": 0,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 714.5740239276486,
+      "ci": [
+        672.7441034730847,
+        752.9145053699768
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 13,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 0,
+          "games": 100
+        },
+        "random": {
+          "wins": 0,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "base-spiral-qwen3-4b",
+      "run_id": "base-spiral-qwen3-4b",
+      "step": 0,
+      "model": "Spiral-RL/Spiral-Qwen3-4B",
+      "rating": 1068.331884615982,
+      "ci": [
+        1032.094658747944,
+        1101.4550516854483
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 59,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 53,
+          "games": 100
+        },
+        "random": {
+          "wins": 69,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-1.7b_rae_s1-step30",
+      "run_id": "pilot_qwen3-1.7b_rae_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 884.3552470336629,
+      "ci": [
+        848.5025247125144,
+        919.2886780017402
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 30,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 40,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 22,
+          "games": 100
+        },
+        "random": {
+          "wins": 34,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-1.7b_rae_s2-step30",
+      "run_id": "pilot_qwen3-1.7b_rae_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 896.3620354424748,
+      "ci": [
+        859.9832726320396,
+        928.5268532674503
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 44,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 38,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 15,
+          "games": 100
+        },
+        "random": {
+          "wins": 35,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-1.7b_shared_s1-step30",
+      "run_id": "pilot_qwen3-1.7b_shared_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 906.1629803183675,
+      "ci": [
+        871.5995470075654,
+        941.5824980001715
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 45,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 36,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 23,
+          "games": 100
+        },
+        "random": {
+          "wins": 33,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-1.7b_shared_s2-step30",
+      "run_id": "pilot_qwen3-1.7b_shared_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 1010.0387735930374,
+      "ci": [
+        975.2971983055933,
+        1042.3335933366436
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 55,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 36,
+          "games": 100
+        },
+        "random": {
+          "wins": 57,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-4b_rae_s0-step30",
+      "run_id": "pilot_qwen3-4b_rae_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 1057.6310444399292,
+      "ci": [
+        1022.168463705092,
+        1091.942178453086
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 64,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 43,
+          "games": 100
+        },
+        "random": {
+          "wins": 68,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-4b_rae_s1-step30",
+      "run_id": "pilot_qwen3-4b_rae_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 1031.132825721428,
+      "ci": [
+        998.3408488378285,
+        1063.7922166628978
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 64,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 41,
+          "games": 100
+        },
+        "random": {
+          "wins": 55,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "pilot_qwen3-4b_rae_s2-step30",
+      "run_id": "pilot_qwen3-4b_rae_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 985.3321112967969,
+      "ci": [
+        949.4897756180433,
+        1019.9938319097332
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 54,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 47,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 32,
+          "games": 100
+        },
+        "random": {
+          "wins": 47,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_rae_s0-step30",
+      "run_id": "selfplay-kl_qwen3-1.7b_rae_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 958.4812480397522,
+      "ci": [
+        921.9602564945866,
+        992.8998518716918
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 44,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 48,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 33,
+          "games": 100
+        },
+        "random": {
+          "wins": 40,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_rae_s0-step60",
+      "run_id": "selfplay-kl_qwen3-1.7b_rae_s0",
+      "step": 60,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 962.0949565072004,
+      "ci": [
+        928.2534323540725,
+        997.7339684482326
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 43,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 26,
+          "games": 100
+        },
+        "random": {
+          "wins": 52,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_rae_s1-step30",
+      "run_id": "selfplay-kl_qwen3-1.7b_rae_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 902.2634568382396,
+      "ci": [
+        868.819456565074,
+        936.6218605129325
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 44,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 45,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 5,
+          "games": 100
+        },
+        "random": {
+          "wins": 41,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_rae_s1-step60",
+      "run_id": "selfplay-kl_qwen3-1.7b_rae_s1",
+      "step": 60,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 930.9184672448606,
+      "ci": [
+        896.1010169123039,
+        965.4627216801132
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 42,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 42,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 25,
+          "games": 100
+        },
+        "random": {
+          "wins": 41,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_rae_s2-step30",
+      "run_id": "selfplay-kl_qwen3-1.7b_rae_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 945.7287273322072,
+      "ci": [
+        911.2280467121573,
+        978.7342903358079
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 42,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 51,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 18,
+          "games": 100
+        },
+        "random": {
+          "wins": 47,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_rae_s2-step60",
+      "run_id": "selfplay-kl_qwen3-1.7b_rae_s2",
+      "step": 60,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 995.9473464609231,
+      "ci": [
+        963.2741512743178,
+        1029.7087932446702
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 53,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 51,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 28,
+          "games": 100
+        },
+        "random": {
+          "wins": 54,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_shared_s0-step30",
+      "run_id": "selfplay-kl_qwen3-1.7b_shared_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 876.1843436671342,
+      "ci": [
+        838.7020801626315,
+        906.8300147004605
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 39,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 41,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 0,
+          "games": 100
+        },
+        "random": {
+          "wins": 42,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_shared_s0-step60",
+      "run_id": "selfplay-kl_qwen3-1.7b_shared_s0",
+      "step": 60,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 981.781021929677,
+      "ci": [
+        949.1260838257147,
+        1016.551535487784
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 51,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 48,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 29,
+          "games": 100
+        },
+        "random": {
+          "wins": 50,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_shared_s1-step30",
+      "run_id": "selfplay-kl_qwen3-1.7b_shared_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 956.6697278655128,
+      "ci": [
+        920.3951463581544,
+        987.9227782847003
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 43,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 46,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 23,
+          "games": 100
+        },
+        "random": {
+          "wins": 52,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_shared_s1-step60",
+      "run_id": "selfplay-kl_qwen3-1.7b_shared_s1",
+      "step": 60,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 537.1961825061086,
+      "ci": [
+        463.62813920749556,
+        597.7108913961314
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 8,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 2,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 7,
+          "games": 100
+        },
+        "random": {
+          "wins": 6,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_shared_s2-step30",
+      "run_id": "selfplay-kl_qwen3-1.7b_shared_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 904.2165898857526,
+      "ci": [
+        865.8722901534686,
+        940.2177573829631
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 39,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 19,
+          "games": 100
+        },
+        "random": {
+          "wins": 32,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay-kl_qwen3-1.7b_shared_s2-step60",
+      "run_id": "selfplay-kl_qwen3-1.7b_shared_s2",
+      "step": 60,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 1025.8575925555745,
+      "ci": [
+        992.6241243498259,
+        1060.5714280919633
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 59,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 40,
+          "games": 100
+        },
+        "random": {
+          "wins": 58,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-1.7b_rae_s1-step30",
+      "run_id": "selfplay_qwen3-1.7b_rae_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 971.0794798971605,
+      "ci": [
+        938.982307831935,
+        1003.7975565957641
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 50,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 25,
+          "games": 100
+        },
+        "random": {
+          "wins": 51,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-1.7b_rae_s2-step30",
+      "run_id": "selfplay_qwen3-1.7b_rae_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 1062.9717611598428,
+      "ci": [
+        1025.5920527208827,
+        1098.6324858973733
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 53,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 56,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 53,
+          "games": 100
+        },
+        "random": {
+          "wins": 62,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-1.7b_shared_s0-step30",
+      "run_id": "selfplay_qwen3-1.7b_shared_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 1025.8575925555745,
+      "ci": [
+        990.9889539100765,
+        1062.4699418894456
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 56,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 38,
+          "games": 100
+        },
+        "random": {
+          "wins": 63,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-1.7b_shared_s1-step30",
+      "run_id": "selfplay_qwen3-1.7b_shared_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 1050.535978206111,
+      "ci": [
+        1015.2923543444745,
+        1082.1857643949322
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 58,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 46,
+          "games": 100
+        },
+        "random": {
+          "wins": 67,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-1.7b_shared_s2-step30",
+      "run_id": "selfplay_qwen3-1.7b_shared_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 917.7080853194825,
+      "ci": [
+        881.5529562574611,
+        952.3073883577318
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 49,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 43,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 21,
+          "games": 100
+        },
+        "random": {
+          "wins": 30,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-4b_rae_s0-step30",
+      "run_id": "selfplay_qwen3-4b_rae_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 1034.65228609466,
+      "ci": [
+        999.6652263675619,
+        1066.9417388372292
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 55,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 43,
+          "games": 100
+        },
+        "random": {
+          "wins": 64,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-4b_rae_s1-step30",
+      "run_id": "selfplay_qwen3-4b_rae_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 1015.3128791370418,
+      "ci": [
+        981.7972181576348,
+        1047.2969037861008
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 44,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 61,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 40,
+          "games": 100
+        },
+        "random": {
+          "wins": 52,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-4b_rae_s2-step30",
+      "run_id": "selfplay_qwen3-4b_rae_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 985.3321112967969,
+      "ci": [
+        953.6468576368717,
+        1019.3675305792577
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 52,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 26,
+          "games": 100
+        },
+        "random": {
+          "wins": 56,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-4b_shared_s0-step30",
+      "run_id": "selfplay_qwen3-4b_shared_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": -25.64730067256346,
+      "ci": [
+        -28.496214558237494,
+        -22.806964548778215
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 0,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 0,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 0,
+          "games": 100
+        },
+        "random": {
+          "wins": 0,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-4b_shared_s1-step30",
+      "run_id": "selfplay_qwen3-4b_shared_s1",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 1002.9996105022617,
+      "ci": [
+        968.6217903432654,
+        1035.3999885330988
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 49,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 42,
+          "games": 100
+        },
+        "random": {
+          "wins": 53,
+          "games": 100
+        }
+      }
+    },
+    {
+      "player": "selfplay_qwen3-4b_shared_s2-step30",
+      "run_id": "selfplay_qwen3-4b_shared_s2",
+      "step": 30,
+      "model": "Qwen/Qwen3-4B-Base",
+      "rating": 1071.9173357477855,
+      "ci": [
+        1037.5670191816248,
+        1106.5053260748482
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 46,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 58,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 56,
+          "games": 100
+        },
+        "random": {
+          "wins": 69,
+          "games": 100
+        }
+      }
+    }
+  ]
+}

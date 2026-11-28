@@ -8,8 +8,11 @@ which is the honest answer at this sample size. Only runs from one GPU type are 
     python explore/seed_stats.py results results/seed_stats.json                      # MATH-500, H100
     python explore/seed_stats.py results out.json --suffix=-suite --benchmark pooled   # full suite, pooled
     python explore/seed_stats.py results results/seed_stats_step60.json --step 60      # KL runs at step 60
+    python explore/seed_stats.py results results/seed_stats_4b_suite.json --model Qwen/Qwen3-4B-Base \
+        --suffix=-suite --benchmark pooled                                              # 4B positive control
 
-Runs whose final training reply length fell below results_index.COLLAPSE_TOKENS are flagged; the "excluding
+Runs whose final training reply length fell below results_index.COLLAPSE_TOKENS, or whose final training replies
+were nearly all truncated (results_index.DIVERGED_TRUNCATION), are flagged; the "excluding
 collapsed runs" numbers are a post-hoc sensitivity check, not the primary result.
 """
 
@@ -20,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-from results_index import COLLAPSE_TOKENS, build
+from results_index import COLLAPSE_TOKENS, DIVERGED_TRUNCATION, build
 
 ARMS = [("self-play", "rae"), ("self-play", "shared"), ("pilot vs never_fold", "rae"),
         ("pilot vs never_fold", "shared"), ("self-play + KL", "rae"), ("self-play + KL", "shared")]
@@ -46,21 +49,25 @@ def load_scores(path: Path, benchmark: str) -> tuple[np.ndarray, np.ndarray]:
     return np.concatenate(scores), np.concatenate([np.full(len(s), i) for i, s in enumerate(scores)])
 
 
-def collect(results: Path, gpu: str, suffix: str, benchmark: str, step: int = 30) -> tuple[dict, list[dict]]:
+def collect(results: Path, gpu: str, suffix: str, benchmark: str, step: int = 30,
+            model: str = "Qwen/Qwen3-1.7B-Base") -> tuple[dict, list[dict]]:
     entries = build(results)
-    evals = [e for e in entries if e["kind"] == "eval" and e["gpu"] == gpu and _matches_suffix(e["file"], suffix)]
-    base = [e for e in evals if e["arm"] == "base model" and e["model"] == "Qwen/Qwen3-1.7B-Base"]
+    evals = [e for e in entries if e["kind"] == "eval" and e["gpu"] == gpu and e["model"] == model
+             and _matches_suffix(e["file"], suffix)]
+    base = [e for e in evals if e["arm"] == "base model"]
     if len(base) != 1:
-        raise SystemExit(f"expected one 1.7B base eval on {gpu} with suffix {suffix!r}, found {len(base)}")
-    tokens = {(e["run_id"], e["gpu"]): e["final_tokens_per_turn"] for e in entries if e["kind"] == "train"}
+        raise SystemExit(f"expected one {model} base eval on {gpu} with suffix {suffix!r}, found {len(base)}")
+    train = {(e["run_id"], e["gpu"]): e for e in entries if e["kind"] == "train"}
     runs = []
     for e in evals:
         if e["arm"] == "base model" or e["step"] != step:
             continue
         run_id = e["run_id"].removeprefix("eval-").removesuffix(suffix).removesuffix(f"-step{step}")
-        final = tokens.get((run_id, gpu))
+        t = train.get((run_id, gpu), {})
+        final = t.get("final_tokens_per_turn")
+        # "collapsed" = degenerate training: replies shrank below COLLAPSE_TOKENS, or (diverged) all hit the cap
         runs.append({**e, "train_run_id": run_id, "final_tokens_per_turn": final,
-                     "collapsed": final is not None and final < COLLAPSE_TOKENS})
+                     "collapsed": (final is not None and final < COLLAPSE_TOKENS) or bool(t.get("diverged"))})
     return base[0], runs
 
 
@@ -115,8 +122,9 @@ def contrast(a: list[dict], b: list[dict], base_scores: np.ndarray, strata: np.n
             float(np.quantile(est, 0.975))], "n_runs": [len(a), len(b)]}
 
 
-def analyse(results: Path, gpu: str, suffix: str, benchmark: str, step: int = 30) -> dict:
-    base, runs = collect(results, gpu, suffix, benchmark, step)
+def analyse(results: Path, gpu: str, suffix: str, benchmark: str, step: int = 30,
+            model: str = "Qwen/Qwen3-1.7B-Base") -> dict:
+    base, runs = collect(results, gpu, suffix, benchmark, step, model)
     base_scores, strata = load_scores(results / base["file"], benchmark)
 
     def block(selected: list[dict]) -> dict:
@@ -143,10 +151,12 @@ def analyse(results: Path, gpu: str, suffix: str, benchmark: str, step: int = 30
         per_run.append({"file": r["file"], "arm": r["arm"], "estimator": r["estimator"], "seed": r["seed"],
                         "accuracy": float(scores.mean()), "change": float((scores - base_scores).mean()),
                         "final_tokens_per_turn": r["final_tokens_per_turn"], "collapsed": r["collapsed"]})
-    return {"gpu": gpu, "benchmark": benchmark, "suffix": suffix, "step": step, "base_file": base["file"],
+    return {"model": model, "gpu": gpu, "benchmark": benchmark, "suffix": suffix, "step": step,
+            "base_file": base["file"],
             "base_accuracy": float(base_scores.mean()), "n_problems": len(base_scores), "runs": per_run,
             "primary": block(runs), "excluding_collapsed": block([r for r in runs if not r["collapsed"]]),
-            "collapse_threshold_tokens_per_turn": COLLAPSE_TOKENS}
+            "collapse_threshold_tokens_per_turn": COLLAPSE_TOKENS,
+            "diverged_threshold_truncated_rate": DIVERGED_TRUNCATION}
 
 
 def main() -> None:
@@ -157,8 +167,10 @@ def main() -> None:
     parser.add_argument("--suffix", default="", help="eval file set, e.g. -suite for the six-benchmark evals")
     parser.add_argument("--benchmark", default="MATH-500", help="one benchmark name, or 'pooled'")
     parser.add_argument("--step", type=int, default=30, help="training step of the evaluated checkpoints")
+    parser.add_argument("--model", default="Qwen/Qwen3-1.7B-Base",
+                        help="base model of the runs, e.g. Qwen/Qwen3-4B-Base")
     args = parser.parse_args()
-    out = analyse(args.results, args.gpu, args.suffix, args.benchmark, args.step)
+    out = analyse(args.results, args.gpu, args.suffix, args.benchmark, args.step, args.model)
     args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for label, key in (("all runs", "primary"), ("excluding collapsed", "excluding_collapsed")):
         print(f"--- {label} (step {out['step']}, base {100 * out['base_accuracy']:.1f}%, {out['benchmark']}, "

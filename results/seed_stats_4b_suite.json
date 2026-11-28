@@ -1,0 +1,284 @@
+{
+  "model": "Qwen/Qwen3-4B-Base",
+  "gpu": "NVIDIA H100 PCIe",
+  "benchmark": "pooled",
+  "suffix": "-suite",
+  "step": 30,
+  "base_file": "eval-base-qwen3-4b-hpc-suite.json",
+  "base_accuracy": 0.4531351001939237,
+  "n_problems": 1547,
+  "runs": [
+    {
+      "file": "eval-pilot_qwen3-4b_rae_s0-step30-suite.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "rae",
+      "seed": 0,
+      "accuracy": 0.5190691661279897,
+      "change": 0.06593406593406594,
+      "final_tokens_per_turn": 279.1,
+      "collapsed": false
+    },
+    {
+      "file": "eval-pilot_qwen3-4b_rae_s1-step30-suite.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "rae",
+      "seed": 1,
+      "accuracy": 0.5216548157724629,
+      "change": 0.06851971557853911,
+      "final_tokens_per_turn": 283.8,
+      "collapsed": false
+    },
+    {
+      "file": "eval-pilot_qwen3-4b_rae_s2-step30-suite.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "rae",
+      "seed": 2,
+      "accuracy": 0.5184227537168714,
+      "change": 0.06528765352294764,
+      "final_tokens_per_turn": 395.9,
+      "collapsed": false
+    },
+    {
+      "file": "eval-selfplay_qwen3-4b_rae_s0-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "rae",
+      "seed": 0,
+      "accuracy": 0.49903038138332256,
+      "change": 0.04589528118939883,
+      "final_tokens_per_turn": 164.3,
+      "collapsed": false
+    },
+    {
+      "file": "eval-selfplay_qwen3-4b_rae_s1-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "rae",
+      "seed": 1,
+      "accuracy": 0.5054945054945055,
+      "change": 0.05235940530058177,
+      "final_tokens_per_turn": 152.7,
+      "collapsed": false
+    },
+    {
+      "file": "eval-selfplay_qwen3-4b_rae_s2-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "rae",
+      "seed": 2,
+      "accuracy": 0.5100193923723335,
+      "change": 0.056884292178409825,
+      "final_tokens_per_turn": 312.0,
+      "collapsed": false
+    },
+    {
+      "file": "eval-selfplay_qwen3-4b_shared_s0-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "shared",
+      "seed": 0,
+      "accuracy": 0.0006464124111182935,
+      "change": -0.45248868778280543,
+      "final_tokens_per_turn": 512.0,
+      "collapsed": true
+    },
+    {
+      "file": "eval-selfplay_qwen3-4b_shared_s1-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "shared",
+      "seed": 1,
+      "accuracy": 0.5210084033613446,
+      "change": 0.06787330316742081,
+      "final_tokens_per_turn": 320.3,
+      "collapsed": false
+    },
+    {
+      "file": "eval-selfplay_qwen3-4b_shared_s2-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "shared",
+      "seed": 2,
+      "accuracy": 0.5145442792501616,
+      "change": 0.06140917905623788,
+      "final_tokens_per_turn": 184.4,
+      "collapsed": false
+    }
+  ],
+  "primary": {
+    "arms": [
+      {
+        "arm": "self-play",
+        "estimator": "rae",
+        "n_seeds": 3,
+        "mean_change": 0.05171299288946348,
+        "sd_across_seeds": 0.005522950061614437,
+        "hierarchical_ci": [
+          0.033182503770739065,
+          0.07024348200818789
+        ],
+        "t_ci_over_seeds": [
+          0.03799211702873509,
+          0.06543386875019187
+        ],
+        "seeds_positive": 3
+      },
+      {
+        "arm": "self-play",
+        "estimator": "shared",
+        "n_seeds": 3,
+        "mean_change": -0.10773540185304892,
+        "sd_across_seeds": 0.29858259718988067,
+        "hierarchical_ci": [
+          -0.4466709760827408,
+          0.0784313725490196
+        ],
+        "t_ci_over_seeds": [
+          -0.849515556392173,
+          0.6340447526860753
+        ],
+        "seeds_positive": 2
+      },
+      {
+        "arm": "pilot vs never_fold",
+        "estimator": "rae",
+        "n_seeds": 3,
+        "mean_change": 0.06658047834518423,
+        "sd_across_seeds": 0.0017102464842046498,
+        "hierarchical_ci": [
+          0.04804998922645982,
+          0.08554190907132084
+        ],
+        "t_ci_over_seeds": [
+          0.06233164765882461,
+          0.07082930903154384
+        ],
+        "seeds_positive": 3
+      }
+    ],
+    "factors": {
+      "self-play minus pilot": {
+        "difference": -0.09459168282697694,
+        "hierarchical_ci": [
+          -0.2689075630252101,
+          0.0004309416074121941
+        ],
+        "n_runs": [
+          6,
+          3
+        ]
+      },
+      "RAE minus shared": {
+        "difference": 0.16688213747037278,
+        "hierarchical_ci": [
+          -0.01583979745744452,
+          0.5084033613445378
+        ],
+        "n_runs": [
+          6,
+          3
+        ]
+      }
+    },
+    "all_trained_runs": {
+      "n_seeds": 9,
+      "mean_change": 0.0035193564605329303,
+      "sd_across_seeds": 0.17117273780058173,
+      "hierarchical_ci": [
+        -0.11606873518638225,
+        0.07361919126625009
+      ],
+      "t_ci_over_seeds": [
+        -0.1280554213288476,
+        0.13509413424991343
+      ],
+      "seeds_positive": 8
+    }
+  },
+  "excluding_collapsed": {
+    "arms": [
+      {
+        "arm": "self-play",
+        "estimator": "rae",
+        "n_seeds": 3,
+        "mean_change": 0.05171299288946348,
+        "sd_across_seeds": 0.005522950061614437,
+        "hierarchical_ci": [
+          0.033182503770739065,
+          0.07024348200818789
+        ],
+        "t_ci_over_seeds": [
+          0.03799211702873509,
+          0.06543386875019187
+        ],
+        "seeds_positive": 3
+      },
+      {
+        "arm": "self-play",
+        "estimator": "shared",
+        "n_seeds": 2,
+        "mean_change": 0.06464124111182934,
+        "sd_across_seeds": 0.004570825993448916,
+        "hierarchical_ci": [
+          0.04460245636716225,
+          0.0843568196509373
+        ],
+        "t_ci_over_seeds": [
+          0.023574660633484172,
+          0.1057078215901745
+        ],
+        "seeds_positive": 2
+      },
+      {
+        "arm": "pilot vs never_fold",
+        "estimator": "rae",
+        "n_seeds": 3,
+        "mean_change": 0.06658047834518423,
+        "sd_across_seeds": 0.0017102464842046498,
+        "hierarchical_ci": [
+          0.04804998922645982,
+          0.08554190907132084
+        ],
+        "t_ci_over_seeds": [
+          0.06233164765882461,
+          0.07082930903154384
+        ],
+        "seeds_positive": 3
+      }
+    ],
+    "factors": {
+      "self-play minus pilot": {
+        "difference": -0.009696186166774402,
+        "hierarchical_ci": [
+          -0.024219995690583928,
+          0.005128205128205124
+        ],
+        "n_runs": [
+          5,
+          3
+        ]
+      },
+      "RAE minus shared": {
+        "difference": -0.005494505494505503,
+        "hierarchical_ci": [
+          -0.021547080370609782,
+          0.010022085757379841
+        ],
+        "n_runs": [
+          6,
+          2
+        ]
+      }
+    },
+    "all_trained_runs": {
+      "n_seeds": 8,
+      "mean_change": 0.060520361990950226,
+      "sd_across_seeds": 0.008146829906778461,
+      "hierarchical_ci": [
+        0.04314802844214609,
+        0.07813510019392372
+      ],
+      "t_ci_over_seeds": [
+        0.05370835946100701,
+        0.06733236452089345
+      ],
+      "seeds_positive": 8
+    }
+  },
+  "collapse_threshold_tokens_per_turn": 50,
+  "diverged_threshold_truncated_rate": 0.9
+}

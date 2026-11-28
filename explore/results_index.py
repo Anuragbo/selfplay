@@ -34,9 +34,13 @@ SUPPORT = {  # non-run files: what they hold
                              "(explore/seed_stats.py --suffix=-suite --benchmark pooled)",
     "seed_stats_step60.json": "Per-arm MATH-500 effects of the 60-step KL runs at step 60, pooled over seeds "
                               "(explore/seed_stats.py --step 60)",
+    "seed_stats_4b_suite.json": "Qwen3-4B (positive control): per-arm effects on the six-benchmark suite, pooled "
+                                "(explore/seed_stats.py --model Qwen/Qwen3-4B-Base --suffix=-suite --benchmark pooled)",
+    "elo.json": "Elo ratings of base and trained models vs the scripted Kuhn Poker policies (explore/elo.py)",
     "transcript_audit.json": "Replayed Kuhn Poker replies per checkpoint (explore/transcript_audit.py)",
 }
 COLLAPSE_TOKENS = 50  # final reply length (tokens/turn) below which a run is flagged as length-collapsed
+DIVERGED_TRUNCATION = 0.9  # final share of truncated training replies at or above which a run is flagged as diverged
 
 
 def _gpu(name: str, data: dict) -> str | None:
@@ -61,19 +65,23 @@ def describe(path: Path) -> dict:
     if name.startswith("train-"):
         rows, cfg = data["metrics"], data["config"]
         tokens = rows[-1]["completion_tokens_per_turn"]
+        diverged = rows[-1].get("truncated_rate", 0) >= DIVERGED_TRUNCATION
         entry.update(kind="train", run_id=data["run_id"], model=cfg.get("model"), arm=_arm(data["run_id"]),
                      estimator=cfg.get("estimator"), seed=cfg.get("seed"), steps=rows[-1]["step"],
                      planned_steps=cfg.get("steps"), description=data.get("label", ""),
-                     final_tokens_per_turn=round(tokens, 1),
+                     final_tokens_per_turn=round(tokens, 1), diverged=diverged,
                      note="; ".join(filter(None, [LEGACY.get(name, {}).get("note"),
-                                                  "reply-length collapse" if tokens < COLLAPSE_TOKENS else ""])))
+                                                  "reply-length collapse" if tokens < COLLAPSE_TOKENS else "",
+                                                  "diverged: all replies truncated" if diverged else ""])))
     elif name.startswith("eval-"):
         rows = data["results"]
         acc = {r["benchmark"]: r["value"] for r in rows if r["metric"] == "accuracy"}
         first = rows[0]
         base = first.get("estimator") in (None, "", "none") and "base" in data["run_id"]
+        spiral = "spiral" in first.get("model", "").lower()
         entry.update(kind="eval", run_id=data["run_id"], model=first.get("model"),
-                     arm="base model" if base else _arm(re.sub(r"^eval-", "", data["run_id"])),
+                     arm="base model" if base else "SPIRAL released checkpoint" if spiral
+                     else _arm(re.sub(r"^eval-", "", data["run_id"])),
                      estimator=None if base else first.get("estimator"), seed=None if base else first.get("seed"),
                      step=first.get("step"), benchmarks=sorted(acc), accuracy={k: round(v, 4) for k, v in acc.items()})
     elif name.startswith("kuhn-"):
