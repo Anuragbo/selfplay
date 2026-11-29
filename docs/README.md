@@ -54,6 +54,11 @@ REINFORCE, 30 steps × 8 matches, seed 0.
 
 ## Results (all on the 5080)
 
+> **Superseded.** These Check-in 4 runs were preliminary single-seed runs on a teammate's RTX 5080. Their raw output
+> files are not available, so they are not in `results/` and are **not used in any later table or statistic**. From
+> Check-in 5 on, every number comes from the SJSU HPC H100 runs below, compared only with the base model on the same
+> GPU. Findings 1, 3 and 4 below were revised by the multi-seed results (Check-in 5, finding 3).
+
 ### Game
 
 | Run | Invalid-move losses, first → last 5 steps | Wins, last 5 steps | Tokens per turn, last 5 steps |
@@ -93,8 +98,8 @@ REINFORCE, 30 steps × 8 matches, seed 0.
 
 Nine more training runs, all on one NVIDIA H100 each, with the same settings as above: self-play shared seed 0, and
 seeds 1 and 2 of all four arms. Every number below is compared with the base model evaluated on the same H100
-(58.8%; the T4 run gave 59.2%, and the two agree on 98% of problems, McNemar p = 0.75). The 5080 runs above stay
-separate, because their files are not yet in `results/`. Sources: `results/INDEX.md` lists every file;
+(58.8%; the T4 run gave 59.2%, and the two agree on 98% of problems, McNemar p = 0.75). The 5080 runs above are not
+used (their files are unavailable). Sources: `results/INDEX.md` lists every file;
 `results/seed_stats.json` (from `explore/seed_stats.py`) holds the pooled statistics.
 
 ### MATH-500 per run (H100)
@@ -297,7 +302,8 @@ at 1000 (`explore/elo.py`, `results/elo.json`). Never_fold rates 1098, the highe
 ## Next steps
 
 1. ~~Self-play shared baseline, seed 0~~ — done (H100, 62.4%).
-2. ~~Seeds 1 and 2 for all four arms~~ — done (H100). The three 5080 seed-0 runs are still to be added to `results/`.
+2. ~~Seeds 1 and 2 for all four arms~~ — done (H100). Seed 0 of self-play RAE, pilot RAE and pilot shared exists only
+   as the unavailable 5080 runs, so those three arms have two seeds; an H100 re-run of seed 0 is in progress.
 3. ~~Prevent the length collapse~~ — done (findings 7–9): the KL penalty keeps replies long and every run at or
    slightly above the base, with the gain coming from fewer unanswered problems.
 4. ~~Transcript audit~~ — done (finding 5). Because the game itself rewards a reasoning-free policy, a fair test of
@@ -306,8 +312,7 @@ at 1000 (`explore/elo.py`, `results/elo.json`). Never_fold rates 1098, the highe
    (`results/kuhn_textarena_fixed.json`).
 5. ~~Full math suite~~ — done for the 1.7B base and nine H100 runs, and for the 4B positive control.
 7. ~~4B positive control, SPIRAL checkpoint, learning curves, Elo~~ — done (findings 10–15).
-8. **Remaining:** the three 5080 seed-0 runs (to be added with a `-rtx5080` suffix). Possible improvement beyond the
-   proposal: the standard-stakes Kuhn variant (item 4), where reasoning about the card would pay off.
+8. **Future work:** the standard-stakes Kuhn variant (item 4), where reasoning about the card would pay off.
 6. ~~Move results into `results/`~~ — H100 results are in `results/` and labelled (`results/INDEX.md`); pooled
    statistics in `results/seed_stats.json`, figures in `figures/fig6_seed_effects.png` and
    `figures/fig7_reply_length.png`.

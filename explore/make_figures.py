@@ -229,12 +229,14 @@ def seed_effects_figure(results: Path, out: Path, floor: float = -15.0) -> None:
 
 
 def reply_length_figure(results: Path, out: Path) -> None:
-    """Reply length per move over training for every H100 run: self-play and pilot side by side."""
+    """Reply length per move over training for the 1.7B H100 runs without KL: self-play and pilot side by side."""
     runs = [d for d in (_load(p) for p in sorted(results.glob("train-*.json")))
             if (d.get("versions") or {}).get("gpu") == H100]
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.6), dpi=200, sharey=True)
-    for ax, prefix, title in ((axes[0], "selfplay", "Self-play"), (axes[1], "pilot", "Pilot vs. never_fold")):
-        for run in (r for r in runs if r["run_id"].startswith(prefix)):
+    for ax, prefix, title in ((axes[0], "selfplay_qwen3-1.7b_", "Self-play"),
+                              (axes[1], "pilot_qwen3-1.7b_", "Pilot vs. never_fold")):
+        for run in sorted((r for r in runs if r["run_id"].startswith(prefix)),
+                          key=lambda r: (r["config"]["estimator"], r["config"]["seed"])):
             cfg = run["config"]
             rows = run["metrics"]
             ax.plot([r["step"] for r in rows], [r["completion_tokens_per_turn"] for r in rows], lw=1.4,
