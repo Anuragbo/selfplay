@@ -21,6 +21,13 @@
     "source": ""
   },
   {
+    "file": "elo.json",
+    "kind": "support",
+    "description": "Elo ratings of base and trained models vs the scripted Kuhn Poker policies (explore/elo.py)",
+    "gpu": null,
+    "source": ""
+  },
+  {
     "file": "eval-base-qwen3-1.7b-hpc-suite-t0.6x2.json",
     "kind": "eval",
     "description": "",
@@ -1560,6 +1567,13 @@
     "file": "seed_stats.json",
     "kind": "support",
     "description": "Per-arm MATH-500 effects pooled over seeds (explore/seed_stats.py)",
+    "gpu": null,
+    "source": ""
+  },
+  {
+    "file": "seed_stats_4b_suite.json",
+    "kind": "support",
+    "description": "Qwen3-4B (positive control): per-arm effects on the six-benchmark suite, pooled (explore/seed_stats.py --model Qwen/Qwen3-4B-Base --suffix=-suite --benchmark pooled)",
     "gpu": null,
     "source": ""
   },

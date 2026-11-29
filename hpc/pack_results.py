@@ -1,6 +1,8 @@
 """Pack finished HPC runs into the files committed under results/ (same format as the existing ones).
 
     python hpc/pack_results.py train <run_id> "<label>"     -> results/train-<run_id>.json
+    python hpc/pack_results.py train <run_id> "<label>" --suffix -hpc   -> results/train-<run_id>-hpc.json
+        (when results/ already holds a same-named run from other hardware; never overwrite it)
     python hpc/pack_results.py eval <eval_id>                -> results/<eval_id>.json
     python hpc/pack_results.py kuhn <run_id> "<notes>"       -> results/<run_id>.json   (hpc/kuhn_base.sbatch output)
 
@@ -67,15 +69,20 @@ def main() -> None:
     parser.add_argument("--checkpoints", type=Path, default=Path("checkpoints"))
     parser.add_argument("--outputs", type=Path, default=Path("outputs"))
     parser.add_argument("--results", type=Path, default=Path("results"))
+    parser.add_argument("--suffix", default="", help="appended to the train file name, e.g. -hpc")
     args = parser.parse_args()
 
     if args.kind == "train":
-        obj, name = pack_train(args.id, args.label, args.checkpoints), f"train-{args.id}.json"
+        obj, name = pack_train(args.id, args.label, args.checkpoints), f"train-{args.id}{args.suffix}.json"
     elif args.kind == "kuhn":
         obj, name = pack_kuhn(args.id, args.label, args.outputs), f"{args.id}.json"
     else:
         obj, name = pack_eval(args.id, args.outputs, args.checkpoints), f"{args.id}.json"
     path = args.results / name
+    if path.exists():  # only a re-pack of the same hardware's run may replace a file
+        old_gpu = (json.loads(path.read_text()).get("versions") or {}).get("gpu")
+        if old_gpu != (obj.get("versions") or {}).get("gpu"):
+            raise SystemExit(f"{path} holds a run from other hardware ({old_gpu}); use a suffix, never overwrite it")
     path.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
     print("wrote", path)
 

@@ -129,10 +129,12 @@ Runs repeated on other hardware get a hardware suffix, e.g. `train-<run_id>-rtx5
 | `benchmark_stats.json` | Benchmark sizes and minimum detectable effects (Check-in 1) |
 | `checkin2_stats.json` | Base 1.7B vs 4B paired MATH-500 statistics (Check-in 2) |
 | `checkin3_stats.json` | Pilot training and transfer summary (Check-in 3) |
+| `elo.json` | Elo ratings of base and trained models vs the scripted Kuhn Poker policies (explore/elo.py) |
 | `kuhn_spiral.json` | Scripted-policy matchups, SPIRAL's KuhnPoker-v1 (Check-in 1) |
 | `kuhn_textarena.json` | Scripted-policy matchups, TextArena 0.7.4 KuhnPoker (Check-in 1) |
 | `kuhn_textarena_fixed.json` | Scripted-policy matchups, corrected stakes control (Check-in 1) |
 | `seed_stats.json` | Per-arm MATH-500 effects pooled over seeds (explore/seed_stats.py) |
+| `seed_stats_4b_suite.json` | Qwen3-4B (positive control): per-arm effects on the six-benchmark suite, pooled (explore/seed_stats.py --model Qwen/Qwen3-4B-Base --suffix=-suite --benchmark pooled) |
 | `seed_stats_step60.json` | Per-arm MATH-500 effects of the 60-step KL runs at step 60, pooled over seeds (explore/seed_stats.py --step 60) |
 | `seed_stats_suite.json` | Per-arm effects on the six-benchmark suite pooled over seeds and benchmarks (explore/seed_stats.py --suffix=-suite --benchmark pooled) |
 | `transcript_audit.json` | Replayed Kuhn Poker replies per checkpoint (explore/transcript_audit.py) |

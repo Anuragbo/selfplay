@@ -19,11 +19,12 @@ collapsed runs" numbers are a post-hoc sensitivity check, not the primary result
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
 
-from results_index import COLLAPSE_TOKENS, DIVERGED_TRUNCATION, build
+from results_index import COLLAPSE_TOKENS, DIVERGED_TRUNCATION, HW_SUFFIX, build
 
 ARMS = [("self-play", "rae"), ("self-play", "shared"), ("pilot vs never_fold", "rae"),
         ("pilot vs never_fold", "shared"), ("self-play + KL", "rae"), ("self-play + KL", "shared")]
@@ -62,7 +63,10 @@ def collect(results: Path, gpu: str, suffix: str, benchmark: str, step: int = 30
     for e in evals:
         if e["arm"] == "base model" or e["step"] != step:
             continue
-        run_id = e["run_id"].removeprefix("eval-").removesuffix(suffix).removesuffix(f"-step{step}")
+        # eval ids may carry a hardware suffix to keep them apart from same-named runs on other GPUs,
+        # e.g. eval-pilot_qwen3-1.7b_rae_s0-step30-hpc pairs with train-pilot_qwen3-1.7b_rae_s0-hpc.json
+        run_id = re.sub(r"-(" + "|".join(HW_SUFFIX) + r")$", "", e["run_id"].removeprefix("eval-").removesuffix(suffix))
+        run_id = run_id.removesuffix(f"-step{step}")
         t = train.get((run_id, gpu), {})
         final = t.get("final_tokens_per_turn")
         # "collapsed" = degenerate training: replies shrank below COLLAPSE_TOKENS, or (diverged) all hit the cap

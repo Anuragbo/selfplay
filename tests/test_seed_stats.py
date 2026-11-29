@@ -101,3 +101,15 @@ def test_kl_runs_form_their_own_arm_and_stay_out_of_the_design_pool(results):
     assert out["primary"]["factors"]["self-play + KL minus self-play"]["n_runs"] == [1, 3]
     assert out["primary"]["factors"]["RAE minus shared"]["n_runs"] == [3, 1]
     assert out["primary"]["all_trained_runs"]["n_seeds"] == 4
+
+
+def test_hardware_suffixed_rerun_pairs_with_its_train_file_and_skips_other_gpu(results):
+    run = "pilot_qwen3-1.7b_rae_s0"  # the fixture already has a T4 eval of this run under the plain name
+    _eval(results / f"eval-{run}-step30-hpc.json", f"eval-{run}-step30-hpc", "1,1,0,1", estimator="rae", seed=0)
+    _train(results / f"train-{run}-hpc.json", run, "rae", 0, 20)
+    out = analyse(results, "NVIDIA H100 PCIe", "", "MATH-500")
+    rerun = [r for r in out["runs"] if r["file"] == f"eval-{run}-step30-hpc.json"]
+    assert len(rerun) == 1 and rerun[0]["final_tokens_per_turn"] == 20 and rerun[0]["collapsed"]
+    assert not any(r["file"] == f"eval-{run}-step30.json" for r in out["runs"])
+    arms = {(a["arm"], a["estimator"]): a for a in out["primary"]["arms"]}
+    assert arms[("pilot vs never_fold", "rae")]["n_seeds"] == 2
