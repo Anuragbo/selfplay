@@ -9,6 +9,16 @@
   "n_problems": 1547,
   "runs": [
     {
+      "file": "eval-pilot_qwen3-1.7b_rae_s0-step30-suite.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "rae",
+      "seed": 0,
+      "accuracy": 0.35294117647058826,
+      "change": -0.003232062055591467,
+      "final_tokens_per_turn": 103.0,
+      "collapsed": false
+    },
+    {
       "file": "eval-pilot_qwen3-1.7b_rae_s1-step30-suite.json",
       "arm": "pilot vs never_fold",
       "estimator": "rae",
@@ -26,6 +36,16 @@
       "accuracy": 0.3380736910148675,
       "change": -0.01809954751131222,
       "final_tokens_per_turn": 248.6,
+      "collapsed": false
+    },
+    {
+      "file": "eval-pilot_qwen3-1.7b_shared_s0-step30-suite.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "shared",
+      "seed": 0,
+      "accuracy": 0.3445378151260504,
+      "change": -0.011635423400129283,
+      "final_tokens_per_turn": 105.4,
       "collapsed": false
     },
     {
@@ -47,6 +67,16 @@
       "change": -0.056884292178409825,
       "final_tokens_per_turn": 5.1,
       "collapsed": true
+    },
+    {
+      "file": "eval-selfplay_qwen3-1.7b_rae_s0-step30-suite.json",
+      "arm": "self-play",
+      "estimator": "rae",
+      "seed": 0,
+      "accuracy": 0.33613445378151263,
+      "change": -0.0200387847446671,
+      "final_tokens_per_turn": 188.8,
+      "collapsed": false
     },
     {
       "file": "eval-selfplay_qwen3-1.7b_rae_s1-step30-suite.json",
@@ -104,16 +134,16 @@
       {
         "arm": "self-play",
         "estimator": "rae",
-        "n_seeds": 2,
-        "mean_change": -0.0016160310277957349,
-        "sd_across_seeds": 0.04342284693776472,
+        "n_seeds": 3,
+        "mean_change": -0.007756948933419523,
+        "sd_across_seeds": 0.03249468319988832,
         "hierarchical_ci": [
-          -0.04524886877828054,
-          0.04266321913380737
+          -0.040293040293040296,
+          0.029734970911441498
         ],
         "t_ci_over_seeds": [
-          -0.391748545572075,
-          0.38851648351648355
+          -0.08848473197425225,
+          0.0729708341074132
         ],
         "seeds_positive": 1
       },
@@ -136,71 +166,71 @@
       {
         "arm": "pilot vs never_fold",
         "estimator": "rae",
-        "n_seeds": 2,
-        "mean_change": -0.03555268261150614,
-        "sd_across_seeds": 0.024682460364624154,
+        "n_seeds": 3,
+        "mean_change": -0.02477914242620125,
+        "sd_across_seeds": 0.025550331293326886,
         "hierarchical_ci": [
-          -0.06787330316742081,
-          -0.003878474466709761
+          -0.056884292178409825,
+          0.003878474466709761
         ],
         "t_ci_over_seeds": [
-          -0.2573122171945701,
-          0.18620685197155784
+          -0.08825480669352302,
+          0.03869652184112053
         ],
         "seeds_positive": 0
       },
       {
         "arm": "pilot vs never_fold",
         "estimator": "shared",
-        "n_seeds": 2,
-        "mean_change": -0.028442146089204912,
-        "sd_across_seeds": 0.04022326874235047,
+        "n_seeds": 3,
+        "mean_change": -0.02283990519284637,
+        "sd_across_seeds": 0.030051804993081042,
         "hierarchical_ci": [
-          -0.07045895281189399,
-          0.014221073044602456
+          -0.057530704589528116,
+          0.009480715363068304
         ],
         "t_ci_over_seeds": [
-          -0.38982805429864253,
-          0.3329437621202327
+          -0.09749875256622831,
+          0.051818942180535565
         ],
         "seeds_positive": 0
       }
     ],
     "factors": {
       "self-play minus pilot": {
-        "difference": -0.03135100193923723,
+        "difference": -0.03232062055591468,
         "hierarchical_ci": [
-          -0.15527230122818358,
-          0.052942792501616015
+          -0.13714985994397758,
+          0.03813833225597931
         ],
         "n_runs": [
-          5,
-          4
+          6,
+          6
         ]
       },
       "RAE minus shared": {
-        "difference": 0.05549450549450549,
+        "difference": 0.04740357681534152,
         "hierarchical_ci": [
-          -0.030900937297996124,
-          0.17369182288299934
+          -0.021547080370609782,
+          0.14921353156647274
         ],
         "n_runs": [
-          4,
-          5
+          6,
+          6
         ]
       }
     },
     "all_trained_runs": {
-      "n_seeds": 9,
-      "mean_change": -0.049414637649931765,
-      "sd_across_seeds": 0.09835781972428886,
+      "n_seeds": 12,
+      "mean_change": -0.03996983408748114,
+      "sd_across_seeds": 0.08567734074426482,
       "hierarchical_ci": [
-        -0.12116821087409323,
-        0.0009355024060906153
+        -0.09556264813617754,
+        0.0004848093083387201
       ],
       "t_ci_over_seeds": [
-        -0.1250190150780018,
-        0.026189739778138273
+        -0.09440698632172007,
+        0.014467318146757786
       ],
       "seeds_positive": 2
     }
@@ -210,14 +240,17 @@
       {
         "arm": "self-play",
         "estimator": "rae",
-        "n_seeds": 1,
-        "mean_change": 0.029088558500323207,
-        "sd_across_seeds": null,
+        "n_seeds": 2,
+        "mean_change": 0.004524886877828054,
+        "sd_across_seeds": 0.03473827755021178,
         "hierarchical_ci": [
-          0.008403361344537815,
-          0.05042016806722689
+          -0.0336296056884292,
+          0.04266321913380737
         ],
-        "t_ci_over_seeds": null,
+        "t_ci_over_seeds": [
+          -0.30758112475759536,
+          0.31663089851325144
+        ],
         "seeds_positive": 1
       },
       {
@@ -236,68 +269,71 @@
       {
         "arm": "pilot vs never_fold",
         "estimator": "rae",
-        "n_seeds": 2,
-        "mean_change": -0.03555268261150614,
-        "sd_across_seeds": 0.024682460364624154,
+        "n_seeds": 3,
+        "mean_change": -0.02477914242620125,
+        "sd_across_seeds": 0.025550331293326886,
         "hierarchical_ci": [
-          -0.06787330316742081,
-          -0.003878474466709761
+          -0.056884292178409825,
+          0.003878474466709761
         ],
         "t_ci_over_seeds": [
-          -0.2573122171945701,
-          0.18620685197155784
+          -0.08825480669352302,
+          0.03869652184112053
         ],
         "seeds_positive": 0
       },
       {
         "arm": "pilot vs never_fold",
         "estimator": "shared",
-        "n_seeds": 1,
-        "mean_change": 0.0,
-        "sd_across_seeds": null,
+        "n_seeds": 2,
+        "mean_change": -0.005817711700064641,
+        "sd_across_seeds": 0.008227486788208052,
         "hierarchical_ci": [
-          -0.021331609566903685,
-          0.021331609566903685
+          -0.027795733678086618,
+          0.01616031027795734
         ],
-        "t_ci_over_seeds": null,
+        "t_ci_over_seeds": [
+          -0.07973755656108597,
+          0.0681021331609567
+        ],
         "seeds_positive": 0
       }
     ],
     "factors": {
       "self-play minus pilot": {
-        "difference": 0.046326222796811034,
+        "difference": 0.02559793148028442,
         "hierarchical_ci": [
-          0.01680672268907563,
-          0.07800043094160741
-        ],
-        "n_runs": [
-          2,
-          3
-        ]
-      },
-      "RAE minus shared": {
-        "difference": -0.02208575737987503,
-        "hierarchical_ci": [
-          -0.06399482870071105,
-          0.02090336134453778
+          -0.006550312432665373,
+          0.05766214177978881
         ],
         "n_runs": [
           3,
-          2
+          5
+        ]
+      },
+      "RAE minus shared": {
+        "difference": -0.014565826330532213,
+        "hierarchical_ci": [
+          -0.043826761473820294,
+          0.0151702219349278
+        ],
+        "n_runs": [
+          5,
+          3
         ]
       }
     },
     "all_trained_runs": {
-      "n_seeds": 5,
-      "mean_change": -0.005171299288946347,
-      "sd_across_seeds": 0.03205775457524871,
+      "n_seeds": 8,
+      "mean_change": -0.007595345830639947,
+      "sd_across_seeds": 0.0248721822980879,
       "hierarchical_ci": [
-        -0.03749191984486102,
-        0.02417905623787972
+        -0.03135302197802198,
+        0.015513897866839044
       ],
       "t_ci_over_seeds": [
-        -0.04496987768475845,
-        0.03462727910686576
+        -0.028392314796300097,
+        0.013201623135020204
       ],
       "seeds_positive": 2
     }

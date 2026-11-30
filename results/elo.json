@@ -5,10 +5,10 @@
   "prior_games_vs_anchor": 1,
   "scripted": {
     "calling_station": {
-      "rating": 999.7749325330243,
+      "rating": 997.3573241300743,
       "ci": [
-        993.5968010287221,
-        1006.1367200991231
+        991.1573135006835,
+        1002.9857830469923
       ]
     },
     "equilibrium": {
@@ -19,17 +19,17 @@
       ]
     },
     "never_fold": {
-      "rating": 1098.4861236043055,
+      "rating": 1100.162815281696,
       "ci": [
-        1093.2340950044493,
-        1103.993654047721
+        1094.8591581181029,
+        1105.5664215239706
       ]
     },
     "random": {
-      "rating": 985.6034429801999,
+      "rating": 986.7422942086087,
       "ci": [
-        980.3637107271167,
-        991.1802789531267
+        981.1384847096548,
+        992.0343693269449
       ]
     }
   },
@@ -39,10 +39,10 @@
       "run_id": "base-qwen3-1.7b",
       "step": 0,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 484.35331826470474,
+      "rating": 484.2925632191253,
       "ci": [
-        393.5877269804038,
-        554.6079132463723
+        395.3858064023988,
+        553.6900539244295
       ],
       "results": {
         "calling_station": {
@@ -68,10 +68,10 @@
       "run_id": "base-qwen3-4b",
       "step": 0,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 714.5740239276486,
+      "rating": 714.5379605399069,
       "ci": [
-        672.7441034730847,
-        752.9145053699768
+        672.9287718636292,
+        753.5313933135342
       ],
       "results": {
         "calling_station": {
@@ -97,10 +97,10 @@
       "run_id": "base-spiral-qwen3-4b",
       "step": 0,
       "model": "Spiral-RL/Spiral-Qwen3-4B",
-      "rating": 1068.331884615982,
+      "rating": 1068.4396898378327,
       "ci": [
-        1032.094658747944,
-        1101.4550516854483
+        1037.4896970354403,
+        1103.5443731443156
       ],
       "results": {
         "calling_station": {
@@ -122,14 +122,43 @@
       }
     },
     {
+      "player": "pilot_qwen3-1.7b_rae_s0-step30",
+      "run_id": "pilot_qwen3-1.7b_rae_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 923.4300871280436,
+      "ci": [
+        890.251152578086,
+        956.846384997921
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 50,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 40,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 20,
+          "games": 100
+        },
+        "random": {
+          "wins": 36,
+          "games": 100
+        }
+      }
+    },
+    {
       "player": "pilot_qwen3-1.7b_rae_s1-step30",
       "run_id": "pilot_qwen3-1.7b_rae_s1",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 884.3552470336629,
+      "rating": 884.367301904922,
       "ci": [
-        848.5025247125144,
-        919.2886780017402
+        848.730370538932,
+        919.4802275217215
       ],
       "results": {
         "calling_station": {
@@ -155,10 +184,10 @@
       "run_id": "pilot_qwen3-1.7b_rae_s2",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 896.3620354424748,
+      "rating": 896.3789664408815,
       "ci": [
-        859.9832726320396,
-        928.5268532674503
+        862.7948615439368,
+        931.5582819809683
       ],
       "results": {
         "calling_station": {
@@ -180,14 +209,43 @@
       }
     },
     {
+      "player": "pilot_qwen3-1.7b_shared_s0-step30",
+      "run_id": "pilot_qwen3-1.7b_shared_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 799.1361326506677,
+      "ci": [
+        758.4710737594723,
+        835.7806388043233
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 44,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 26,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 0,
+          "games": 100
+        },
+        "random": {
+          "wins": 18,
+          "games": 100
+        }
+      }
+    },
+    {
       "player": "pilot_qwen3-1.7b_shared_s1-step30",
       "run_id": "pilot_qwen3-1.7b_shared_s1",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 906.1629803183675,
+      "rating": 906.1840495289894,
       "ci": [
-        871.5995470075654,
-        941.5824980001715
+        869.413954915103,
+        940.4002217632708
       ],
       "results": {
         "calling_station": {
@@ -213,10 +271,10 @@
       "run_id": "pilot_qwen3-1.7b_shared_s2",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 1010.0387735930374,
+      "rating": 1010.1120042351852,
       "ci": [
-        975.2971983055933,
-        1042.3335933366436
+        979.0579576836556,
+        1045.6160716468728
       ],
       "results": {
         "calling_station": {
@@ -242,10 +300,10 @@
       "run_id": "pilot_qwen3-4b_rae_s0",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 1057.6310444399292,
+      "rating": 1057.732317181879,
       "ci": [
-        1022.168463705092,
-        1091.942178453086
+        1024.2340497509474,
+        1089.9735031702257
       ],
       "results": {
         "calling_station": {
@@ -271,10 +329,10 @@
       "run_id": "pilot_qwen3-4b_rae_s1",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 1031.132825721428,
+      "rating": 1031.2182476932273,
       "ci": [
-        998.3408488378285,
-        1063.7922166628978
+        996.132270742487,
+        1065.1889383605724
       ],
       "results": {
         "calling_station": {
@@ -300,10 +358,10 @@
       "run_id": "pilot_qwen3-4b_rae_s2",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 985.3321112967969,
+      "rating": 985.391660551642,
       "ci": [
-        949.4897756180433,
-        1019.9938319097332
+        952.189795024711,
+        1020.0106376914518
       ],
       "results": {
         "calling_station": {
@@ -329,10 +387,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_rae_s0",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 958.4812480397522,
+      "rating": 958.5267754483284,
       "ci": [
-        921.9602564945866,
-        992.8998518716918
+        924.3299187945079,
+        993.1086532041518
       ],
       "results": {
         "calling_station": {
@@ -358,10 +416,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_rae_s0",
       "step": 60,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 962.0949565072004,
+      "rating": 962.1423158898491,
       "ci": [
-        928.2534323540725,
-        997.7339684482326
+        926.7701217810351,
+        998.0277943169947
       ],
       "results": {
         "calling_station": {
@@ -387,10 +445,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_rae_s1",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 902.2634568382396,
+      "rating": 902.2828625638557,
       "ci": [
-        868.819456565074,
-        936.6218605129325
+        864.0459351087785,
+        933.2779997074174
       ],
       "results": {
         "calling_station": {
@@ -416,10 +474,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_rae_s1",
       "step": 60,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 930.9184672448606,
+      "rating": 930.9506183583264,
       "ci": [
-        896.1010169123039,
-        965.4627216801132
+        894.5787772425367,
+        968.6024154292593
       ],
       "results": {
         "calling_station": {
@@ -445,10 +503,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_rae_s2",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 945.7287273322072,
+      "rating": 945.7679330005433,
       "ci": [
-        911.2280467121573,
-        978.7342903358079
+        911.5288603701517,
+        979.4039908210688
       ],
       "results": {
         "calling_station": {
@@ -474,10 +532,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_rae_s2",
       "step": 60,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 995.9473464609231,
+      "rating": 996.0126882700027,
       "ci": [
-        963.2741512743178,
-        1029.7087932446702
+        960.977987026678,
+        1031.252396320269
       ],
       "results": {
         "calling_station": {
@@ -503,10 +561,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_shared_s0",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 876.1843436671342,
+      "rating": 876.1932016841965,
       "ci": [
-        838.7020801626315,
-        906.8300147004605
+        838.6103605138087,
+        912.1211286371322
       ],
       "results": {
         "calling_station": {
@@ -532,10 +590,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_shared_s0",
       "step": 60,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 981.781021929677,
+      "rating": 981.8386638090391,
       "ci": [
-        949.1260838257147,
-        1016.551535487784
+        948.0821359425528,
+        1015.0108616579136
       ],
       "results": {
         "calling_station": {
@@ -561,10 +619,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_shared_s1",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 956.6697278655128,
+      "rating": 956.7143435934614,
       "ci": [
-        920.3951463581544,
-        987.9227782847003
+        923.8547554054556,
+        987.9734991823234
       ],
       "results": {
         "calling_station": {
@@ -590,10 +648,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_shared_s1",
       "step": 60,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 537.1961825061086,
+      "rating": 537.1387161015339,
       "ci": [
-        463.62813920749556,
-        597.7108913961314
+        460.9083788481982,
+        604.034374170051
       ],
       "results": {
         "calling_station": {
@@ -619,10 +677,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_shared_s2",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 904.2165898857526,
+      "rating": 904.2368259840185,
       "ci": [
-        865.8722901534686,
-        940.2177573829631
+        866.9091581692068,
+        938.1867460869236
       ],
       "results": {
         "calling_station": {
@@ -648,10 +706,10 @@
       "run_id": "selfplay-kl_qwen3-1.7b_shared_s2",
       "step": 60,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 1025.8575925555745,
+      "rating": 1025.9399261609171,
       "ci": [
-        992.6241243498259,
-        1060.5714280919633
+        991.4546366497833,
+        1058.4350752622615
       ],
       "results": {
         "calling_station": {
@@ -673,14 +731,43 @@
       }
     },
     {
+      "player": "selfplay_qwen3-1.7b_rae_s0-step30",
+      "run_id": "selfplay_qwen3-1.7b_rae_s0",
+      "step": 30,
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "rating": 942.089195442273,
+      "ci": [
+        907.5450131846108,
+        975.080571218169
+      ],
+      "results": {
+        "calling_station": {
+          "wins": 57,
+          "games": 100
+        },
+        "equilibrium": {
+          "wins": 42,
+          "games": 100
+        },
+        "never_fold": {
+          "wins": 15,
+          "games": 100
+        },
+        "random": {
+          "wins": 42,
+          "games": 100
+        }
+      }
+    },
+    {
       "player": "selfplay_qwen3-1.7b_rae_s1-step30",
       "run_id": "selfplay_qwen3-1.7b_rae_s1",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 971.0794798971605,
+      "rating": 971.131469649351,
       "ci": [
-        938.982307831935,
-        1003.7975565957641
+        936.7918371888683,
+        1007.9961964999194
       ],
       "results": {
         "calling_station": {
@@ -706,10 +793,10 @@
       "run_id": "selfplay_qwen3-1.7b_rae_s2",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 1062.9717611598428,
+      "rating": 1063.0762863494012,
       "ci": [
-        1025.5920527208827,
-        1098.6324858973733
+        1027.0731964714223,
+        1097.0366054043534
       ],
       "results": {
         "calling_station": {
@@ -735,10 +822,10 @@
       "run_id": "selfplay_qwen3-1.7b_shared_s0",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 1025.8575925555745,
+      "rating": 1025.9399261609171,
       "ci": [
-        990.9889539100765,
-        1062.4699418894456
+        993.3432823361244,
+        1061.4637371678891
       ],
       "results": {
         "calling_station": {
@@ -764,10 +851,10 @@
       "run_id": "selfplay_qwen3-1.7b_shared_s1",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 1050.535978206111,
+      "rating": 1050.6329571523415,
       "ci": [
-        1015.2923543444745,
-        1082.1857643949322
+        1017.3335388655222,
+        1084.3558015064013
       ],
       "results": {
         "calling_station": {
@@ -793,10 +880,10 @@
       "run_id": "selfplay_qwen3-1.7b_shared_s2",
       "step": 30,
       "model": "Qwen/Qwen3-1.7B-Base",
-      "rating": 917.7080853194825,
+      "rating": 917.7342110016884,
       "ci": [
-        881.5529562574611,
-        952.3073883577318
+        880.2441009214398,
+        951.9810194381981
       ],
       "results": {
         "calling_station": {
@@ -822,10 +909,10 @@
       "run_id": "selfplay_qwen3-4b_rae_s0",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 1034.65228609466,
+      "rating": 1034.7397820619076,
       "ci": [
-        999.6652263675619,
-        1066.9417388372292
+        998.8435279908166,
+        1070.5318908608974
       ],
       "results": {
         "calling_station": {
@@ -851,10 +938,10 @@
       "run_id": "selfplay_qwen3-4b_rae_s1",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 1015.3128791370418,
+      "rating": 1015.38911716332,
       "ci": [
-        981.7972181576348,
-        1047.2969037861008
+        981.602133464463,
+        1049.3974676180123
       ],
       "results": {
         "calling_station": {
@@ -880,10 +967,10 @@
       "run_id": "selfplay_qwen3-4b_rae_s2",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 985.3321112967969,
+      "rating": 985.391660551642,
       "ci": [
-        953.6468576368717,
-        1019.3675305792577
+        952.758421556533,
+        1021.0517743558468
       ],
       "results": {
         "calling_station": {
@@ -909,10 +996,10 @@
       "run_id": "selfplay_qwen3-4b_shared_s0",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": -25.64730067256346,
+      "rating": -25.716961362017628,
       "ci": [
-        -28.496214558237494,
-        -22.806964548778215
+        -28.163106718036357,
+        -23.08774151747439
       ],
       "results": {
         "calling_station": {
@@ -938,10 +1025,10 @@
       "run_id": "selfplay_qwen3-4b_shared_s1",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 1002.9996105022617,
+      "rating": 1003.0688729999072,
       "ci": [
-        968.6217903432654,
-        1035.3999885330988
+        967.7489444882995,
+        1040.979771185252
       ],
       "results": {
         "calling_station": {
@@ -967,10 +1054,10 @@
       "run_id": "selfplay_qwen3-4b_shared_s2",
       "step": 30,
       "model": "Qwen/Qwen3-4B-Base",
-      "rating": 1071.9173357477855,
+      "rating": 1072.027343011918,
       "ci": [
-        1037.5670191816248,
-        1106.5053260748482
+        1039.3018494928235,
+        1107.2531778307834
       ],
       "results": {
         "calling_station": {

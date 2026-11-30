@@ -57,7 +57,8 @@ REINFORCE, 30 steps × 8 matches, seed 0.
 > **Superseded.** These Check-in 4 runs were preliminary single-seed runs on a teammate's RTX 5080. Their raw output
 > files are not available, so they are not in `results/` and are **not used in any later table or statistic**. From
 > Check-in 5 on, every number comes from the SJSU HPC H100 runs below, compared only with the base model on the same
-> GPU. Findings 1, 3 and 4 below were revised by the multi-seed results (Check-in 5, finding 3).
+> GPU. Seed 0 of these three arms was re-run on the H100 with the same configs (files with the `-hpc` suffix).
+> Findings 1, 3 and 4 below were revised by the multi-seed results (Check-in 5, finding 3).
 
 ### Game
 
@@ -94,12 +95,13 @@ REINFORCE, 30 steps × 8 matches, seed 0.
 7. **30 steps is undertraining.** It is 240 matches, about 0.5% of SPIRAL-scale training (51,200). With τ = 0.001,
    each baseline moves only about 3% in 30 steps, so RAE and the shared baseline barely differ in how they act.
 
-## Check-in 5 update: seeds 1–2 on the SJSU HPC (H100)
+## Check-in 5 update: seeds 0–2 on the SJSU HPC (H100)
 
-Nine more training runs, all on one NVIDIA H100 each, with the same settings as above: self-play shared seed 0, and
-seeds 1 and 2 of all four arms. Every number below is compared with the base model evaluated on the same H100
-(58.8%; the T4 run gave 59.2%, and the two agree on 98% of problems, McNemar p = 0.75). The 5080 runs above are not
-used (their files are unavailable). Sources: `results/INDEX.md` lists every file;
+Twelve training runs, all on one NVIDIA H100 each, with the same settings as above: seeds 0, 1 and 2 of all four arms.
+Seed 0 of self-play RAE, pilot RAE and pilot shared is an H100 re-run of the 5080 runs above, which are not used
+(their files are unavailable); its files carry the `-hpc` suffix so they do not overwrite the Check-in 3 T4 files of
+the same runs. Every number below is compared with the base model evaluated on the same H100 (58.8%; the T4 run gave
+59.2%, and the two agree on 98% of problems, McNemar p = 0.75). Sources: `results/INDEX.md` lists every file;
 `results/seed_stats.json` (from `explore/seed_stats.py`) holds the pooled statistics.
 
 ### MATH-500 per run (H100)
@@ -107,13 +109,16 @@ used (their files are unavailable). Sources: `results/INDEX.md` lists every file
 | Arm | Seed | Accuracy | No answer | vs. base (95% CI) | McNemar p | Final tokens per move |
 |---|---|---|---|---|---|---|
 | Base (untrained) | — | 58.8% | 10.8% | — | — | — |
+| Self-play, RAE | 0 | 57.6% | 8.6% | −1.2 (−5.2, +2.8) | 0.62 | 189 |
 | Self-play, RAE | 1 | **64.0%** | 3.4% | **+5.2 (+1.2, +9.2)** | 0.015 | 120 |
 | Self-play, RAE | 2 | 55.8% | 7.4% | −3.0 (−7.0, +1.0) | 0.17 | 28 ⚠ |
 | Self-play, shared | 0 | 62.4% | 3.4% | +3.6 (−0.2, +7.4) | 0.082 | 98 |
 | Self-play, shared | 1 | **11.0%** | 36.4% | **−47.8 (−52.4, −43.0)** | <10⁻⁵⁰ | 6 ⚠ |
 | Self-play, shared | 2 | 55.2% | 4.8% | −3.6 (−7.6, +0.4) | 0.095 | 26 ⚠ |
+| Pilot, RAE | 0 | 57.6% | 1.8% | −1.2 (−5.2, +2.8) | 0.63 | 103 |
 | Pilot, RAE | 1 | **52.8%** | 7.2% | **−6.0 (−10.4, −1.6)** | 0.008 | 233 |
 | Pilot, RAE | 2 | 57.4% | 3.6% | −1.4 (−5.6, +2.8) | 0.58 | 249 |
+| Pilot, shared | 0 | 57.0% | 4.6% | −1.8 (−6.0, +2.2) | 0.45 | 105 |
 | Pilot, shared | 1 | 61.2% | 4.6% | +2.4 (−1.6, +6.4) | 0.28 | 207 |
 | Pilot, shared | 2 | **50.6%** | 7.2% | **−8.2 (−12.4, −4.0)** | 0.0002 | 5 ⚠ |
 
@@ -121,25 +126,26 @@ used (their files are unavailable). Sources: `results/INDEX.md` lists every file
 
 ### Pooled over seeds
 
-The interval resamples both seeds and problems (hierarchical bootstrap). With two or three seeds it still understates
-seed-to-seed variation. A t interval over the seed means is far wider: about ±50 points for every arm.
+The interval resamples both seeds and problems (hierarchical bootstrap). With three seeds it still understates
+seed-to-seed variation. A t interval over the three seed means is wider: ±7 to ±13 points for three arms, and ±69 for
+self-play shared.
 
 | Arm | Seeds | Mean change | 95% CI | Seeds above base |
 |---|---|---|---|---|
-| Self-play, RAE | 2 | +1.1 | (−5.6, +7.8) | 1 of 2 |
+| Self-play, RAE | 3 | +0.3 | (−4.7, +5.9) | 1 of 3 |
 | Self-play, shared | 3 | −15.9 | (−46.6, +3.6) | 1 of 3 |
-| Pilot, RAE | 2 | −3.7 | (−9.0, +1.4) | 0 of 2 |
-| Pilot, shared | 2 | −2.9 | (−11.0, +5.0) | 1 of 2 |
-| All nine runs | 9 | −6.5 | (−18.3, +1.8) | 3 of 9 |
+| Pilot, RAE | 3 | −2.9 | (−7.5, +1.6) | 0 of 3 |
+| Pilot, shared | 3 | −2.5 | (−8.7, +3.4) | 1 of 3 |
+| All twelve runs | 12 | −5.2 | (−14.3, +1.5) | 3 of 12 |
 
 ### Findings
 
-1. **No arm transfers reliably to MATH-500 at this scale.** Every arm with two or more seeds has seeds on both sides
-   of zero, or both below. All pooled intervals include zero, and the spread between seeds of one arm (5–11 points,
-   leaving out the 11% run) is larger than any effect.
-2. **Reply-length collapse is the main failure, and it is not specific to self-play or to RAE.** In 4 of 9 runs the
+1. **No arm transfers reliably to MATH-500 at this scale.** Every arm has seeds on both sides of zero, or all below
+   (pilot RAE). All pooled intervals include zero, and the spread between seeds of one arm (5–11 points, leaving out
+   the 11% run) is larger than any effect. The three seed-0 re-runs all land just below the base (−1.2 to −1.8).
+2. **Reply-length collapse is the main failure, and it is not specific to self-play or to RAE.** In 4 of 12 runs the
    game replies shrank to 5–30 tokens per move, often a bare `\boxed{[call]}` with no reasoning (Fig. 7):
-   3 of the 5 shared-baseline runs (one of them against the scripted opponent) and 1 of the 4 RAE runs. The worst case
+   3 of the 6 shared-baseline runs (one of them against the scripted opponent) and 1 of the 6 RAE runs. The worst case
    (self-play shared s1) lost its math ability: on MATH-500 it loops on fragments such as
    "Step-By-Path-Reasoning-…" until the 4,096-token limit (46% of problems truncated).
 3. **This revises Check-in 4 findings 1, 3 and 4.** With more seeds, the shared baseline no longer beats RAE, and RAE
@@ -149,7 +155,8 @@ seed-to-seed variation. A t interval over the seed means is far wider: about ±5
 4. **Where accuracy rises, most of the gain is formatting.** The runs above the base cut the no-answer rate from 10.8%
    to 3.4–4.6%. Accuracy on answered problems barely moves (65.9% base, 66.3% for self-play RAE s1).
 5. **The collapse is what the game's reward asks for (transcript audit).** We replayed checkpoints 10, 20 and 30 of
-   every run, plus the base model, for 64 matches each against never_fold with the training sampling settings
+   the nine runs from seeds 1–2 and self-play shared s0 (the later seed-0 re-runs were not audited), plus the base
+   model, for 64 matches each against never_fold with the training sampling settings
    (`results/transcript_audit.json`).
    - At step 10, every run still loses 67–100% of matches to invalid moves. These are mostly actions that are
      illegal in the current position, such as `[check]` when facing a bet: the reply reasons about an earlier hand
@@ -168,9 +175,9 @@ seed-to-seed variation. A t interval over the seed means is far wider: about ±5
    - Early truncation adds to the first drop in length. In steps 1–5, 21–62% of training replies hit the 512-token
      cap, and a truncated reply has no `\boxed{}`, so it loses the format bonus and the match. This falls to 7–18%
      by steps 6–15 in every run.
-6. **Exploratory only (the subset was chosen after seeing the results):** among the five runs that did not collapse,
-   self-play scores +6.1 points (+1.1, +11.3) above the pilot runs. A run designed to prevent the collapse would be
-   needed to test this.
+6. **Exploratory only (the subset was chosen after seeing the results):** among the eight runs that did not collapse,
+   self-play scores +4.1 points (−0.5, +8.8) above the pilot runs. With two seeds this gap was +6.1 (+1.1, +11.3);
+   the seed-0 re-runs bring it inside the noise. A run designed to prevent the collapse would be needed to test this.
 
 ### Self-play with a KL penalty (H100)
 
@@ -195,7 +202,7 @@ Pooled over the six runs (hierarchical bootstrap; t interval over seeds in brack
 | Step 30 | +0.6 | (−2.6, +3.8) | [+0.2, +1.0] | 6 of 6 |
 | Step 60 | +2.5 | (−0.9, +6.1) | [+0.5, +4.6] | 6 of 6 |
 
-7. **The KL penalty prevents the collapse.** No KL run fell below 187 tokens per move; without KL, 4 of 9 runs fell
+7. **The KL penalty prevents the collapse.** No KL run fell below 187 tokens per move; without KL, 4 of 12 runs fell
    to 5–30 by step 30.
 8. **With KL, every run is at or slightly above the base model, and the seeds agree.** The seed spread at step 30 is
    0.4 points (5–11 without KL). The step-60 gain of +2.5 is consistent across seeds (t interval excludes zero), but
@@ -213,13 +220,13 @@ All six benchmarks (1,547 problems, greedy decoding), base 35.6% pooled. Source:
 
 | Arm | Seeds | Per-seed change (pooled suite) | Mean change (95% CI) |
 |---|---|---|---|
-| Self-play, RAE | 1, 2 | +2.9, −3.2 ⚠ | −0.2 (−4.5, +4.3) |
+| Self-play, RAE | 0, 1, 2 | −2.0, +2.9, −3.2 ⚠ | −0.8 (−4.0, +3.0) |
 | Self-play, shared | 0, 1, 2 | +1.6, −30.0 ⚠, −3.0 ⚠ | −10.5 (−29.5, +1.6) |
-| Pilot, RAE | 1, 2 | −5.3, −1.8 | **−3.6 (−6.8, −0.4)** |
-| Pilot, shared | 1, 2 | 0.0, −5.7 ⚠ | −2.8 (−7.0, +1.4) |
+| Pilot, RAE | 0, 1, 2 | −0.3, −5.3, −1.8 | −2.5 (−5.7, +0.4) |
+| Pilot, shared | 0, 1, 2 | −1.2, 0.0, −5.7 ⚠ | −2.3 (−5.8, +0.9) |
 
-The suite agrees with MATH-500: no arm improves, and the scripted-opponent pilot with RAE is slightly but
-significantly worse. Sampling the base model at temperature 0.6 (two answers per problem,
+The suite agrees with MATH-500: no arm improves, and all four pooled intervals include zero. (With two seeds, pilot
+RAE was significantly worse, −3.6 (−6.8, −0.4); its seed 0 at −0.3 removes that.) Sampling the base model at temperature 0.6 (two answers per problem,
 `results/eval-base-qwen3-1.7b-hpc-suite-t0.6x2.json`) lowers it to 31.8% pooled (54.2% on MATH-500). Greedy decoding,
 which all comparisons use, is the stronger setting for the base model.
 
@@ -262,17 +269,20 @@ Every per-run change in bold has p < 10⁻⁵ (exact McNemar). Pooled over seeds
 
 ### Learning curves and game strength
 
-**MATH-500 at steps 10, 20 and 30 (1.7B, H100; base 58.8%).** Source: `results/eval-*-step10.json`, `*-step20.json`.
+**MATH-500 at steps 10, 20 and 30 (1.7B, H100; base 58.8%).** Source: `results/eval-*-step10.json`, `*-step20.json` (`*-step10-hpc.json`, `*-step20-hpc.json` for the seed-0 re-runs).
 
 | Run | Step 10 | Step 20 | Step 30 |
 |---|---|---|---|
+| Self-play, RAE s0 | 61.6 | 59.4 | 57.6 |
 | Self-play, RAE s1 | 63.6 | 63.4 | 64.0 |
 | Self-play, RAE s2 | 58.2 | 37.8 | 55.8 |
 | Self-play, shared s0 | 54.4 | 60.4 | 62.4 |
 | Self-play, shared s1 | 38.6 | 26.4 | 11.0 |
 | Self-play, shared s2 | 59.6 | 56.2 | 55.2 |
+| Pilot, RAE s0 | 50.8 | 58.6 | 57.6 |
 | Pilot, RAE s1 | 56.0 | 59.6 | 52.8 |
 | Pilot, RAE s2 | 50.4 | 57.8 | 57.4 |
+| Pilot, shared s0 | 53.6 | 56.8 | 57.0 |
 | Pilot, shared s1 | 22.2 | 50.0 | 61.2 |
 | Pilot, shared s2 | 42.0 | 50.0 | 50.6 |
 
@@ -282,17 +292,17 @@ Every per-run change in bold has p < 10⁻⁵ (exact McNemar). Pooled over seeds
 
 **Elo against the scripted policies.** Each model played 100 matches against each of never_fold, equilibrium,
 calling_station and random (temperature 0.6, 512 tokens), rated with Bradley–Terry on the Elo scale, equilibrium fixed
-at 1000 (`explore/elo.py`, `results/elo.json`). Never_fold rates 1098, the highest of any player.
+at 1000 (`explore/elo.py`, `results/elo.json`). Never_fold rates 1100, the highest of any player.
 
 | Player | Elo (95% CI) |
 |---|---|
-| SPIRAL checkpoint | 1068 (1032, 1101) |
-| Best 4B run (self-play shared s2) | 1072 (1038, 1107) |
+| SPIRAL checkpoint | 1068 (1037, 1104) |
+| Best 4B run (self-play shared s2) | 1072 (1039, 1107) |
 | 4B runs, other seven non-diverged | 985–1058 |
-| 1.7B runs without KL, step 30 | 884–1063 |
+| 1.7B runs without KL, step 30 | 799–1063 |
 | 1.7B KL runs, step 60 | 537–1026 |
-| Qwen3-4B-Base | 715 (673, 753) |
-| Qwen3-1.7B-Base | 484 (394, 555) |
+| Qwen3-4B-Base | 715 (673, 754) |
+| Qwen3-1.7B-Base | 484 (395, 554) |
 
 15. **Game strength does not predict math transfer.** Training lifts both base models from far below the scripted
     policies (they lose every match against never_fold to invalid moves) to about their level, and no model beats never_fold.
@@ -302,15 +312,15 @@ at 1000 (`explore/elo.py`, `results/elo.json`). Never_fold rates 1098, the highe
 ## Next steps
 
 1. ~~Self-play shared baseline, seed 0~~ — done (H100, 62.4%).
-2. ~~Seeds 1 and 2 for all four arms~~ — done (H100). Seed 0 of self-play RAE, pilot RAE and pilot shared exists only
-   as the unavailable 5080 runs, so those three arms have two seeds; an H100 re-run of seed 0 is in progress.
+2. ~~Seeds 0, 1 and 2 for all four arms~~ — done (H100). Seed 0 of self-play RAE, pilot RAE and pilot shared was
+   re-run on the H100 in place of the unavailable 5080 runs.
 3. ~~Prevent the length collapse~~ — done (findings 7–9): the KL penalty keeps replies long and every run at or
    slightly above the base, with the gain coming from fewer unanswered problems.
 4. ~~Transcript audit~~ — done (finding 5). Because the game itself rewards a reasoning-free policy, a fair test of
    transfer needs a game where the decisions matter: for example Kuhn Poker with standard stakes (a called bet
    doubles the pot, and the match goes to the chip leader), the variant profiled in Check-in 1
    (`results/kuhn_textarena_fixed.json`).
-5. ~~Full math suite~~ — done for the 1.7B base and nine H100 runs, and for the 4B positive control.
+5. ~~Full math suite~~ — done for the 1.7B base and twelve H100 runs, and for the 4B positive control.
 7. ~~4B positive control, SPIRAL checkpoint, learning curves, Elo~~ — done (findings 10–15).
 8. **Future work:** the standard-stakes Kuhn variant (item 4), where reasoning about the card would pay off.
 6. ~~Move results into `results/`~~ — H100 results are in `results/` and labelled (`results/INDEX.md`); pooled

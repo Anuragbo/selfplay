@@ -219,8 +219,8 @@ def seed_effects_figure(results: Path, out: Path, floor: float = -15.0) -> None:
     ax.invert_yaxis()
     ax.set_xlim(floor - 1, None)
     ax.set_xlabel(f"MATH-500 change vs. base ({100 * stats['base_accuracy']:.1f}%), percentage points")
-    ax.set_title("Dots: seeds (hollow = reply-length collapse). Bar: mean with seed + problem bootstrap 95% CI",
-                 fontsize=7.5, color=INK_SECONDARY)
+    ax.set_title("Dots: seeds (hollow = reply-length collapse). Bar: mean, 95% CI (seed + problem bootstrap)",
+                 fontsize=7, color=INK_SECONDARY, loc="right")
     ax.xaxis.grid(True, color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     fig.tight_layout()

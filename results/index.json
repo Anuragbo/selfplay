@@ -178,6 +178,94 @@
     "source": "Colab T4 (Check-ins 2-3)"
   },
   {
+    "file": "eval-pilot_qwen3-1.7b_rae_s0-step10-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_rae_s0-step10-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 10,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.508
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_rae_s0-step20-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_rae_s0-step20-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 20,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.586
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_rae_s0-step30-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_rae_s0-step30-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 30,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.576
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_rae_s0-step30-suite.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_rae_s0-step30-suite",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 30,
+    "benchmarks": [
+      "AIME 2024",
+      "AIME 2025",
+      "AMC 2023",
+      "MATH-500",
+      "Minerva Math",
+      "OlympiadBench",
+      "pooled"
+    ],
+    "accuracy": {
+      "AIME 2024": 0.0667,
+      "AIME 2025": 0.0,
+      "AMC 2023": 0.375,
+      "MATH-500": 0.584,
+      "Minerva Math": 0.2537,
+      "OlympiadBench": 0.2489,
+      "pooled": 0.3529
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
     "file": "eval-pilot_qwen3-1.7b_rae_s0-step30.json",
     "kind": "eval",
     "description": "",
@@ -368,6 +456,94 @@
     ],
     "accuracy": {
       "MATH-500": 0.574
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_shared_s0-step10-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_shared_s0-step10-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "shared",
+    "seed": 0,
+    "step": 10,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.536
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_shared_s0-step20-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_shared_s0-step20-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "shared",
+    "seed": 0,
+    "step": 20,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.568
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_shared_s0-step30-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_shared_s0-step30-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "shared",
+    "seed": 0,
+    "step": 30,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.57
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-pilot_qwen3-1.7b_shared_s0-step30-suite.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-pilot_qwen3-1.7b_shared_s0-step30-suite",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "shared",
+    "seed": 0,
+    "step": 30,
+    "benchmarks": [
+      "AIME 2024",
+      "AIME 2025",
+      "AMC 2023",
+      "MATH-500",
+      "Minerva Math",
+      "OlympiadBench",
+      "pooled"
+    ],
+    "accuracy": {
+      "AIME 2024": 0.0333,
+      "AIME 2025": 0.0,
+      "AMC 2023": 0.325,
+      "MATH-500": 0.574,
+      "Minerva Math": 0.2316,
+      "OlympiadBench": 0.2504,
+      "pooled": 0.3445
     },
     "gpu": "NVIDIA H100 PCIe",
     "source": "SJSU HPC H100 (Check-in 5)"
@@ -865,6 +1041,94 @@
     ],
     "accuracy": {
       "MATH-500": 0.644
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-selfplay_qwen3-1.7b_rae_s0-step10-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-selfplay_qwen3-1.7b_rae_s0-step10-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "self-play",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 10,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.616
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-selfplay_qwen3-1.7b_rae_s0-step20-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-selfplay_qwen3-1.7b_rae_s0-step20-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "self-play",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 20,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.594
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-selfplay_qwen3-1.7b_rae_s0-step30-hpc.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-selfplay_qwen3-1.7b_rae_s0-step30-hpc",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "self-play",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 30,
+    "benchmarks": [
+      "MATH-500"
+    ],
+    "accuracy": {
+      "MATH-500": 0.576
+    },
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "eval-selfplay_qwen3-1.7b_rae_s0-step30-suite.json",
+    "kind": "eval",
+    "description": "",
+    "run_id": "eval-selfplay_qwen3-1.7b_rae_s0-step30-suite",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "self-play",
+    "estimator": "rae",
+    "seed": 0,
+    "step": 30,
+    "benchmarks": [
+      "AIME 2024",
+      "AIME 2025",
+      "AMC 2023",
+      "MATH-500",
+      "Minerva Math",
+      "OlympiadBench",
+      "pooled"
+    ],
+    "accuracy": {
+      "AIME 2024": 0.0333,
+      "AIME 2025": 0.0667,
+      "AMC 2023": 0.3,
+      "MATH-500": 0.582,
+      "Minerva Math": 0.2243,
+      "OlympiadBench": 0.2267,
+      "pooled": 0.3361
     },
     "gpu": "NVIDIA H100 PCIe",
     "source": "SJSU HPC H100 (Check-in 5)"
@@ -1592,6 +1856,23 @@
     "source": ""
   },
   {
+    "file": "train-pilot_qwen3-1.7b_rae_s0-hpc.json",
+    "kind": "train",
+    "description": "Pilot RAE vs never_fold, seed 0 (H100)",
+    "run_id": "pilot_qwen3-1.7b_rae_s0",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "rae",
+    "seed": 0,
+    "steps": 30,
+    "planned_steps": 30,
+    "final_tokens_per_turn": 103.0,
+    "diverged": false,
+    "note": "",
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
     "file": "train-pilot_qwen3-1.7b_rae_s0.json",
     "kind": "train",
     "description": "RAE, seed 0",
@@ -1637,6 +1918,23 @@
     "steps": 30,
     "planned_steps": 30,
     "final_tokens_per_turn": 248.6,
+    "diverged": false,
+    "note": "",
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "train-pilot_qwen3-1.7b_shared_s0-hpc.json",
+    "kind": "train",
+    "description": "Pilot shared baseline vs never_fold, seed 0 (H100)",
+    "run_id": "pilot_qwen3-1.7b_shared_s0",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "pilot vs never_fold",
+    "estimator": "shared",
+    "seed": 0,
+    "steps": 30,
+    "planned_steps": 30,
+    "final_tokens_per_turn": 105.4,
     "diverged": false,
     "note": "",
     "gpu": "NVIDIA H100 PCIe",
@@ -1841,6 +2139,23 @@
     "steps": 60,
     "planned_steps": 60,
     "final_tokens_per_turn": 234.3,
+    "diverged": false,
+    "note": "",
+    "gpu": "NVIDIA H100 PCIe",
+    "source": "SJSU HPC H100 (Check-in 5)"
+  },
+  {
+    "file": "train-selfplay_qwen3-1.7b_rae_s0-hpc.json",
+    "kind": "train",
+    "description": "Self-play RAE, seed 0 (H100)",
+    "run_id": "selfplay_qwen3-1.7b_rae_s0",
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "arm": "self-play",
+    "estimator": "rae",
+    "seed": 0,
+    "steps": 30,
+    "planned_steps": 30,
+    "final_tokens_per_turn": 188.8,
     "diverged": false,
     "note": "",
     "gpu": "NVIDIA H100 PCIe",

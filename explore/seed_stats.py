@@ -32,7 +32,8 @@ FACTORS = {"self-play minus pilot": ("arm", "self-play", "pilot vs never_fold"),
            "RAE minus shared": ("estimator", "rae", "shared"),
            "self-play + KL minus self-play": ("arm", "self-play + KL", "self-play")}
 DESIGN_ARMS = {"self-play", "pilot vs never_fold"}  # the original 2x2: used by the estimator contrast and the pool
-T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228}
+T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
+       11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086}
 
 
 def _matches_suffix(name: str, suffix: str) -> bool:

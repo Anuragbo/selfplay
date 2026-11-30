@@ -29,8 +29,10 @@ Runs repeated on other hardware get a hardware suffix, e.g. `train-<run_id>-rtx5
 
 | File | Arm | Estimator | Seed | Steps | Final tokens/turn | Note |
 | --- | --- | --- | --- | --- | --- | --- |
+| `train-pilot_qwen3-1.7b_rae_s0-hpc.json` | pilot vs never_fold | rae | 0 | 30/30 | 103.0 |  |
 | `train-pilot_qwen3-1.7b_rae_s1.json` | pilot vs never_fold | rae | 1 | 30/30 | 233.4 |  |
 | `train-pilot_qwen3-1.7b_rae_s2.json` | pilot vs never_fold | rae | 2 | 30/30 | 248.6 |  |
+| `train-pilot_qwen3-1.7b_shared_s0-hpc.json` | pilot vs never_fold | shared | 0 | 30/30 | 105.4 |  |
 | `train-pilot_qwen3-1.7b_shared_s1.json` | pilot vs never_fold | shared | 1 | 30/30 | 207.4 |  |
 | `train-pilot_qwen3-1.7b_shared_s2.json` | pilot vs never_fold | shared | 2 | 30/30 | 5.1 | reply-length collapse |
 | `train-pilot_qwen3-4b_rae_s0.json` | pilot vs never_fold | rae | 0 | 30/30 | 279.1 |  |
@@ -42,6 +44,7 @@ Runs repeated on other hardware get a hardware suffix, e.g. `train-<run_id>-rtx5
 | `train-selfplay-kl_qwen3-1.7b_shared_s0.json` | self-play + KL | shared | 0 | 60/60 | 381.3 |  |
 | `train-selfplay-kl_qwen3-1.7b_shared_s1.json` | self-play + KL | shared | 1 | 60/60 | 298.0 |  |
 | `train-selfplay-kl_qwen3-1.7b_shared_s2.json` | self-play + KL | shared | 2 | 60/60 | 234.3 |  |
+| `train-selfplay_qwen3-1.7b_rae_s0-hpc.json` | self-play | rae | 0 | 30/30 | 188.8 |  |
 | `train-selfplay_qwen3-1.7b_rae_s1.json` | self-play | rae | 1 | 30/30 | 120.1 |  |
 | `train-selfplay_qwen3-1.7b_rae_s2.json` | self-play | rae | 2 | 30/30 | 28.2 | reply-length collapse |
 | `train-selfplay_qwen3-1.7b_shared_s0.json` | self-play | shared | 0 | 30/30 | 98.5 |  |
@@ -62,6 +65,10 @@ Runs repeated on other hardware get a hardware suffix, e.g. `train-<run_id>-rtx5
 | `eval-base-qwen3-1.7b-hpc-suite.json` | Qwen/Qwen3-1.7B-Base | base model |  |  | AIME 2024 0.0%, AIME 2025 6.7%, AMC 2023 35.0%, MATH-500 59.0%, Minerva Math 22.1%, OlympiadBench 26.7%, pooled 35.6% |
 | `eval-base-qwen3-1.7b-hpc.json` | Qwen/Qwen3-1.7B-Base | base model |  |  | MATH-500 58.8% |
 | `eval-base-qwen3-4b-hpc-suite.json` | Qwen/Qwen3-4B-Base | base model |  |  | AIME 2024 13.3%, AIME 2025 3.3%, AMC 2023 40.0%, MATH-500 71.0%, Minerva Math 27.2%, OlympiadBench 37.2%, pooled 45.3% |
+| `eval-pilot_qwen3-1.7b_rae_s0-step10-hpc.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 0 | MATH-500 50.8% |
+| `eval-pilot_qwen3-1.7b_rae_s0-step20-hpc.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 0 | MATH-500 58.6% |
+| `eval-pilot_qwen3-1.7b_rae_s0-step30-hpc.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 0 | MATH-500 57.6% |
+| `eval-pilot_qwen3-1.7b_rae_s0-step30-suite.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 0 | AIME 2024 6.7%, AIME 2025 0.0%, AMC 2023 37.5%, MATH-500 58.4%, Minerva Math 25.4%, OlympiadBench 24.9%, pooled 35.3% |
 | `eval-pilot_qwen3-1.7b_rae_s1-step10.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 1 | MATH-500 56.0% |
 | `eval-pilot_qwen3-1.7b_rae_s1-step20.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 1 | MATH-500 59.6% |
 | `eval-pilot_qwen3-1.7b_rae_s1-step30-suite.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 1 | AIME 2024 3.3%, AIME 2025 3.3%, AMC 2023 30.0%, MATH-500 51.8%, Minerva Math 21.0%, OlympiadBench 20.6%, pooled 30.3% |
@@ -70,6 +77,10 @@ Runs repeated on other hardware get a hardware suffix, e.g. `train-<run_id>-rtx5
 | `eval-pilot_qwen3-1.7b_rae_s2-step20.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 2 | MATH-500 57.8% |
 | `eval-pilot_qwen3-1.7b_rae_s2-step30-suite.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 2 | AIME 2024 6.7%, AIME 2025 3.3%, AMC 2023 30.0%, MATH-500 57.4%, Minerva Math 25.0%, OlympiadBench 22.7%, pooled 33.8% |
 | `eval-pilot_qwen3-1.7b_rae_s2-step30.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | rae | 2 | MATH-500 57.4% |
+| `eval-pilot_qwen3-1.7b_shared_s0-step10-hpc.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 0 | MATH-500 53.6% |
+| `eval-pilot_qwen3-1.7b_shared_s0-step20-hpc.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 0 | MATH-500 56.8% |
+| `eval-pilot_qwen3-1.7b_shared_s0-step30-hpc.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 0 | MATH-500 57.0% |
+| `eval-pilot_qwen3-1.7b_shared_s0-step30-suite.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 0 | AIME 2024 3.3%, AIME 2025 0.0%, AMC 2023 32.5%, MATH-500 57.4%, Minerva Math 23.2%, OlympiadBench 25.0%, pooled 34.4% |
 | `eval-pilot_qwen3-1.7b_shared_s1-step10.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 1 | MATH-500 22.2% |
 | `eval-pilot_qwen3-1.7b_shared_s1-step20.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 1 | MATH-500 50.0% |
 | `eval-pilot_qwen3-1.7b_shared_s1-step30-suite.json` | Qwen/Qwen3-1.7B-Base | pilot vs never_fold | shared | 1 | AIME 2024 3.3%, AIME 2025 3.3%, AMC 2023 32.5%, MATH-500 60.4%, Minerva Math 24.3%, OlympiadBench 24.9%, pooled 35.6% |
@@ -93,6 +104,10 @@ Runs repeated on other hardware get a hardware suffix, e.g. `train-<run_id>-rtx5
 | `eval-selfplay-kl_qwen3-1.7b_shared_s1-step60.json` | Qwen/Qwen3-1.7B-Base | self-play + KL | shared | 1 | MATH-500 59.8% |
 | `eval-selfplay-kl_qwen3-1.7b_shared_s2-step30.json` | Qwen/Qwen3-1.7B-Base | self-play + KL | shared | 2 | MATH-500 59.2% |
 | `eval-selfplay-kl_qwen3-1.7b_shared_s2-step60.json` | Qwen/Qwen3-1.7B-Base | self-play + KL | shared | 2 | MATH-500 64.4% |
+| `eval-selfplay_qwen3-1.7b_rae_s0-step10-hpc.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 0 | MATH-500 61.6% |
+| `eval-selfplay_qwen3-1.7b_rae_s0-step20-hpc.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 0 | MATH-500 59.4% |
+| `eval-selfplay_qwen3-1.7b_rae_s0-step30-hpc.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 0 | MATH-500 57.6% |
+| `eval-selfplay_qwen3-1.7b_rae_s0-step30-suite.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 0 | AIME 2024 3.3%, AIME 2025 6.7%, AMC 2023 30.0%, MATH-500 58.2%, Minerva Math 22.4%, OlympiadBench 22.7%, pooled 33.6% |
 | `eval-selfplay_qwen3-1.7b_rae_s1-step10.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 1 | MATH-500 63.6% |
 | `eval-selfplay_qwen3-1.7b_rae_s1-step20.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 1 | MATH-500 63.4% |
 | `eval-selfplay_qwen3-1.7b_rae_s1-step30-suite.json` | Qwen/Qwen3-1.7B-Base | self-play | rae | 1 | AIME 2024 10.0%, AIME 2025 6.7%, AMC 2023 45.0%, MATH-500 63.8%, Minerva Math 24.3%, OlympiadBench 27.9%, pooled 38.5% |

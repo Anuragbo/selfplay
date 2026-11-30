@@ -9,6 +9,16 @@
   "n_problems": 500,
   "runs": [
     {
+      "file": "eval-pilot_qwen3-1.7b_rae_s0-step30-hpc.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "rae",
+      "seed": 0,
+      "accuracy": 0.576,
+      "change": -0.012,
+      "final_tokens_per_turn": 103.0,
+      "collapsed": false
+    },
+    {
       "file": "eval-pilot_qwen3-1.7b_rae_s1-step30.json",
       "arm": "pilot vs never_fold",
       "estimator": "rae",
@@ -26,6 +36,16 @@
       "accuracy": 0.574,
       "change": -0.014,
       "final_tokens_per_turn": 248.6,
+      "collapsed": false
+    },
+    {
+      "file": "eval-pilot_qwen3-1.7b_shared_s0-step30-hpc.json",
+      "arm": "pilot vs never_fold",
+      "estimator": "shared",
+      "seed": 0,
+      "accuracy": 0.57,
+      "change": -0.018,
+      "final_tokens_per_turn": 105.4,
       "collapsed": false
     },
     {
@@ -47,6 +67,16 @@
       "change": -0.082,
       "final_tokens_per_turn": 5.1,
       "collapsed": true
+    },
+    {
+      "file": "eval-selfplay_qwen3-1.7b_rae_s0-step30-hpc.json",
+      "arm": "self-play",
+      "estimator": "rae",
+      "seed": 0,
+      "accuracy": 0.576,
+      "change": -0.012,
+      "final_tokens_per_turn": 188.8,
+      "collapsed": false
     },
     {
       "file": "eval-selfplay_qwen3-1.7b_rae_s1-step30.json",
@@ -164,16 +194,16 @@
       {
         "arm": "self-play",
         "estimator": "rae",
-        "n_seeds": 2,
-        "mean_change": 0.011,
-        "sd_across_seeds": 0.057982756057296886,
+        "n_seeds": 3,
+        "mean_change": 0.003333333333333332,
+        "sd_across_seeds": 0.04309679029038396,
         "hierarchical_ci": [
-          -0.056,
-          0.078
+          -0.04733333333333333,
+          0.058666666666666666
         ],
         "t_ci_over_seeds": [
-          -0.5099459999999999,
-          0.5319459999999999
+          -0.1037336694411495,
+          0.11040033610781616
         ],
         "seeds_positive": 1
       },
@@ -196,32 +226,32 @@
       {
         "arm": "pilot vs never_fold",
         "estimator": "rae",
-        "n_seeds": 2,
-        "mean_change": -0.037,
-        "sd_across_seeds": 0.03252691193458118,
+        "n_seeds": 3,
+        "mean_change": -0.028666666666666663,
+        "sd_across_seeds": 0.02715388247255507,
         "hierarchical_ci": [
-          -0.09,
-          0.014
+          -0.07533333333333334,
+          0.016
         ],
         "t_ci_over_seeds": [
-          -0.3292379999999999,
-          0.25523799999999996
+          -0.09612609439754634,
+          0.03879276106421302
         ],
         "seeds_positive": 0
       },
       {
         "arm": "pilot vs never_fold",
         "estimator": "shared",
-        "n_seeds": 2,
-        "mean_change": -0.029,
-        "sd_across_seeds": 0.07495331880577405,
+        "n_seeds": 3,
+        "mean_change": -0.025333333333333333,
+        "sd_across_seeds": 0.053379146989562636,
         "hierarchical_ci": [
-          -0.11,
-          0.05
+          -0.08666666666666667,
+          0.034016666666666424
         ],
         "t_ci_over_seeds": [
-          -0.702418,
-          0.6444179999999999
+          -0.1579451877271913,
+          0.10727852106052461
         ],
         "seeds_positive": 1
       },
@@ -260,50 +290,50 @@
     ],
     "factors": {
       "self-play minus pilot": {
-        "difference": -0.0582,
+        "difference": -0.051000000000000004,
         "hierarchical_ci": [
-          -0.26361249999999997,
-          0.0802
-        ],
-        "n_runs": [
-          5,
-          4
-        ]
-      },
-      "RAE minus shared": {
-        "difference": 0.0942,
-        "hierarchical_ci": [
-          -0.0444,
-          0.2912074999999999
-        ],
-        "n_runs": [
-          4,
-          5
-        ]
-      },
-      "self-play + KL minus self-play": {
-        "difference": 0.09720000000000001,
-        "hierarchical_ci": [
-          -0.029866666666666666,
-          0.29580499999999993
+          -0.22300833333333334,
+          0.06333333333333332
         ],
         "n_runs": [
           6,
-          5
+          6
+        ]
+      },
+      "RAE minus shared": {
+        "difference": 0.07966666666666666,
+        "hierarchical_ci": [
+          -0.032,
+          0.24533333333333335
+        ],
+        "n_runs": [
+          6,
+          6
+        ]
+      },
+      "self-play + KL minus self-play": {
+        "difference": 0.084,
+        "hierarchical_ci": [
+          -0.022666666666666665,
+          0.2536749999999999
+        ],
+        "n_runs": [
+          6,
+          6
         ]
       }
     },
     "all_trained_runs": {
-      "n_seeds": 9,
-      "mean_change": -0.06533333333333334,
-      "sd_across_seeds": 0.16099689437998485,
+      "n_seeds": 12,
+      "mean_change": -0.0525,
+      "sd_across_seeds": 0.13925548789577705,
       "hierarchical_ci": [
-        -0.18289444444444444,
-        0.018444444444444444
+        -0.14266666666666666,
+        0.015333333333333332
       ],
       "t_ci_over_seeds": [
-        -0.18908627948008172,
-        0.058419612813415026
+        -0.1409793123617469,
+        0.0359793123617469
       ],
       "seeds_positive": 3
     }
@@ -313,14 +343,17 @@
       {
         "arm": "self-play",
         "estimator": "rae",
-        "n_seeds": 1,
-        "mean_change": 0.052,
-        "sd_across_seeds": null,
+        "n_seeds": 2,
+        "mean_change": 0.019999999999999997,
+        "sd_across_seeds": 0.04525483399593904,
         "hierarchical_ci": [
-          0.012,
-          0.092
+          -0.038,
+          0.078
         ],
-        "t_ci_over_seeds": null,
+        "t_ci_over_seeds": [
+          -0.386592,
+          0.426592
+        ],
         "seeds_positive": 1
       },
       {
@@ -339,30 +372,33 @@
       {
         "arm": "pilot vs never_fold",
         "estimator": "rae",
-        "n_seeds": 2,
-        "mean_change": -0.037,
-        "sd_across_seeds": 0.03252691193458118,
+        "n_seeds": 3,
+        "mean_change": -0.028666666666666663,
+        "sd_across_seeds": 0.02715388247255507,
         "hierarchical_ci": [
-          -0.09,
-          0.014
+          -0.07533333333333334,
+          0.016
         ],
         "t_ci_over_seeds": [
-          -0.3292379999999999,
-          0.25523799999999996
+          -0.09612609439754634,
+          0.03879276106421302
         ],
         "seeds_positive": 0
       },
       {
         "arm": "pilot vs never_fold",
         "estimator": "shared",
-        "n_seeds": 1,
-        "mean_change": 0.024,
-        "sd_across_seeds": null,
+        "n_seeds": 2,
+        "mean_change": 0.003000000000000001,
+        "sd_across_seeds": 0.029698484809834995,
         "hierarchical_ci": [
-          -0.016,
-          0.064
+          -0.046,
+          0.05
         ],
-        "t_ci_over_seeds": null,
+        "t_ci_over_seeds": [
+          -0.26382599999999995,
+          0.26982599999999995
+        ],
         "seeds_positive": 1
       },
       {
@@ -400,50 +436,50 @@
     ],
     "factors": {
       "self-play minus pilot": {
-        "difference": 0.06066666666666666,
+        "difference": 0.04133333333333333,
         "hierarchical_ci": [
-          0.010666666666666668,
-          0.11333333333333334
-        ],
-        "n_runs": [
-          2,
-          3
-        ]
-      },
-      "RAE minus shared": {
-        "difference": -0.03733333333333333,
-        "hierarchical_ci": [
-          -0.096,
-          0.024
+          -0.0052,
+          0.0884
         ],
         "n_runs": [
           3,
-          2
+          5
+        ]
+      },
+      "RAE minus shared": {
+        "difference": -0.0232,
+        "hierarchical_ci": [
+          -0.07000333333333333,
+          0.026666666666666665
+        ],
+        "n_runs": [
+          5,
+          3
         ]
       },
       "self-play + KL minus self-play": {
-        "difference": -0.038,
+        "difference": -0.019333333333333334,
         "hierarchical_ci": [
-          -0.06733333333333333,
-          -0.009333333333333334
+          -0.05666666666666667,
+          0.020666666666666667
         ],
         "n_runs": [
           6,
-          2
+          3
         ]
       }
     },
     "all_trained_runs": {
-      "n_seeds": 5,
-      "mean_change": 0.0076,
-      "sd_across_seeds": 0.04495330911067615,
+      "n_seeds": 8,
+      "mean_change": -0.0005000000000000004,
+      "sd_across_seeds": 0.035820983475371763,
       "hierarchical_ci": [
-        -0.04440999999999999,
-        0.0552
+        -0.0415,
+        0.04
       ],
       "t_ci_over_seeds": [
-        -0.04820795724769003,
-        0.06340795724769004
+        -0.03045185033337435,
+        0.02945185033337435
       ],
       "seeds_positive": 3
     }
